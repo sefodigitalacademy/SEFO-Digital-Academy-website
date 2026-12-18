@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { ScrollReveal } from "./scroll-reveal";
 import { supabase } from "@/lib/supabase";
 const SELAR="https://selar.com/18g4b86315", WA="https://wa.me/2349032839866", GROUP="https://chat.whatsapp.com/IvVEzeYb6G467OfejyN5US?s=cl&p=i&mlu=4&ilr=4&iam=0", EMAIL="sefodigitalacademy@gmail.com", IG="https://www.instagram.com/sefo_digitalacademy/", FB="https://www.facebook.com/search/top?q=Sefo%20Digital%20Academy";
 type Track={icon:string;title:string;subtitle:string;description:string;skills:string[]};
@@ -52,7 +53,7 @@ export default function Home(){
  const nav=[["About","#about"],["Programmes","#programmes"],["Tools","#tools"],["Careers","#careers"],["Quiz","#quiz"],["Testimonials","#testimonials"],["Contact","#contact"],["Admin Login","/admin"]];
  return <>
  <header className="site-header"><div className="container nav-wrap"><a href="#home" className="brand"><img src="/sefo-logo.jpg" alt="SEFO Digital Academy logo"/><span>SEFO<small>DIGITAL ACADEMY</small></span></a><nav className={menu?"nav-links open":"nav-links"} aria-label="Main navigation">{nav.map(([t,h])=><a key={h} href={h} className={h==="/admin"?"nav-admin":""} onClick={()=>setMenu(false)}>{t}</a>)}</nav><a className="button nav-cta" href={SELAR} target="_blank" rel="noreferrer">Register Now</a><button className="menu-btn" onClick={()=>setMenu(v=>!v)} aria-label={menu?"Close menu":"Open menu"} aria-expanded={menu}><span/><span/><span/></button></div></header>
- <main>
+ <main><ScrollReveal/>
  <section className="hero" id="home"><div className="container hero-grid"><div><div className="eyebrow">Learn • Grow • Succeed</div><h1>Your Digital Career <span>Starts Here.</span></h1><p>Develop practical digital skills, build your confidence, and prepare for opportunities in today&apos;s digital workplace with SEFO Digital Academy.</p><div className="hero-actions"><a className="button" href={SELAR} target="_blank" rel="noreferrer">Start Your Journey</a><a className="button button-outline" href="#programmes">Explore Programmes</a></div><p className="hero-note">Four weeks of training <i/> Evening live classes <i/> Certification</p></div><div className="hero-logo"><img src="/sefo-logo.jpg" alt="Official SEFO Digital Academy logo"/></div></div></section>
  <section className="cohort-strip"><div className="container cohort-inner"><div><div className="eyebrow">Next Cohort</div><h2>Registration is open.</h2><p>Join the SEFO Digital Skills Programme: four weeks, live evening classes and a certificate on completion.</p></div><a className="button button-dark" href={SELAR} target="_blank" rel="noreferrer">Register Now ↗</a></div></section>
  <section className="stats-section"><div className="container stats-grid">{[["4","Weeks of training"],["3","Live sessions every week"],["3","Skill tracks in one programme"],["10","Digital tools introduced"]].map(([n,t])=><div className="stat" key={t}><strong>{n}</strong><span>{t}</span></div>)}</div></section>
