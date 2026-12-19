@@ -239,8 +239,71 @@ export default function Home(){
     </div>
   </div>
 </section>
-<section className="section" id="learning"><div className="container"><div className="section-heading"><div className="eyebrow">Your Learning Journey</div><h2>Four weeks. A stronger foundation.</h2><p>A structured learning experience with practical activities.</p></div><div className="week-list">{weeks.map((w,i)=><details className="week-item" key={w.tag} open={i===0}><summary><span className="week-tag">{w.tag}</span><span className="week-name">{w.title}</span></summary><div className="week-body"><p>{w.intro}</p><ul className="mini-checks">{w.items.map(x=><li key={x}>{x}</li>)}</ul></div></details>)}</div><p className="schedule-note">Google Classroom <span>•</span> Live evening sessions <span>•</span> Three times weekly</p></div></section>
- <section className="section section-cream" id="tools"><div className="container"><div className="section-heading"><div className="eyebrow">Tools You Will Learn</div><h2>The software remote teams use.</h2><p>Select a tool to see what you will use it for.</p></div><div className="tool-chips">{toolList.map(([name],i)=><button key={name} className={tool===i?"tool-chip active":"tool-chip"} aria-pressed={tool===i} onClick={()=>setTool(i)}>{name}</button>)}</div><div className="tool-panel" aria-live="polite"><h3>{toolList[tool][0]}</h3><p>{toolList[tool][1]}</p></div></div></section>
+
+<section className="section learning-section" id="learning">
+  <div className="container">
+    <div className="section-heading">
+      <div className="eyebrow">Your Learning Journey</div>
+      <h2>Four weeks. A stronger foundation.</h2>
+      <p>
+        A guided, hands-on learning experience designed to help you
+        build practical skills and grow your confidence week by week.
+      </p>
+    </div>
+
+    <div className="learning-layout">
+      <div className="learning-intro">
+        <span className="learning-kicker">THE FOUR-WEEK EXPERIENCE</span>
+        <h3>Learn it. Practise it. Get ready to apply it.</h3>
+        <p>
+          Each week builds on what you have learned, taking you from
+          the fundamentals to practical workplace activities.
+        </p>
+        <div className="learning-duration">
+          <span className="duration-number">04</span>
+          <span>Weeks of structured training</span>
+        </div>
+      </div>
+
+      <div className="week-list">
+        {weeks.map((w, i) => (
+          <details className="week-item" key={w.tag} open={i === 0}>
+            <summary>
+              <span className="week-tag">{w.tag}</span>
+              <span className="week-name">{w.title}</span>
+              <span className="week-toggle" aria-hidden="true">+</span>
+            </summary>
+
+            <div className="week-body">
+              <p>{w.intro}</p>
+              <ul className="mini-checks">
+                {w.items.map(x => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+
+    <div className="schedule-note">
+      <div className="schedule-item">
+        <span className="schedule-icon">◷</span>
+        <span><strong>Google Classroom</strong><small>Learning platform</small></span>
+      </div>
+      <div className="schedule-item">
+        <span className="schedule-icon">◎</span>
+        <span><strong>Live evening sessions</strong><small>Learn with guidance</small></span>
+      </div>
+      <div className="schedule-item">
+        <span className="schedule-icon">3×</span>
+        <span><strong>Three times weekly</strong><small>Consistent learning</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+<section className="section section-cream" id="tools"><div className="container"><div className="section-heading"><div className="eyebrow">Tools You Will Learn</div><h2>The software remote teams use.</h2><p>Select a tool to see what you will use it for.</p></div><div className="tool-chips">{toolList.map(([name],i)=><button key={name} className={tool===i?"tool-chip active":"tool-chip"} aria-pressed={tool===i} onClick={()=>setTool(i)}>{name}</button>)}</div><div className="tool-panel" aria-live="polite"><h3>{toolList[tool][0]}</h3><p>{toolList[tool][1]}</p></div></div></section>
  <section className="section" id="careers"><div className="container"><div className="section-heading"><div className="eyebrow">Career Paths</div><h2>Where these skills can take you.</h2><p>Roles that use the skills you practise in the programme.</p></div><div className="career-grid">{careers.map(([t,d])=><article className="career-card" key={t}><span className="career-mark">↗</span><h3>{t}</h3><p>{d}</p></article>)}</div><p className="career-note">SEFO prepares you with practical skills, a CV and the start of a portfolio. Job offers depend on each employer.</p></div></section>
  <section className="section quiz-section" id="quiz"><div className="container"><div className="section-heading"><div className="eyebrow">Quiz Corner</div><h2>Test yourself.</h2><p>Find the SEFO track that suits you, or try 12 workplace scenarios on handling angry customers and virtual assistant protocols.</p></div><div className="quiz-tabs"><button className={mode==="fit"?"quiz-tab active":"quiz-tab"} onClick={()=>{setMode("fit");resetFit();}}>Find your fit</button><button className={mode==="skills"?"quiz-tab active":"quiz-tab"} onClick={()=>{setMode("skills");resetSkill();}}>Test your skills</button></div><div className="quiz-box" aria-live="polite">{mode==="fit"?(fitDone?<><div className="quiz-progress">Your result</div><h3 className="quiz-result-title">{["Virtual Assistant","Customer Service and Support","Digital Workplace Tools"][best]}</h3><p>{["You are organised and dependable. Email management, scheduling and task planning may suit you well.","You communicate with patience and care. Handling enquiries, solving problems and supporting customers may suit you well.","You enjoy learning software. Task boards, team chat, meetings and online collaboration may suit you well."][best]}</p><p className="quiz-small">All three tracks are part of the one four-week SEFO programme (₦10,000).</p><button className="button" onClick={resetFit}>Retake the quiz</button></>:<><div className="quiz-progress">Question {fitAt+1} of {fitQs.length}</div><div className="quiz-progress-bar"><span style={{width:(fitAt/fitQs.length*100)+"%"}}/></div><h3 className="quiz-question">{fitQs[fitAt].question}</h3><div className="quiz-options">{fitQs[fitAt].options.map((o,i)=><button className="quiz-option" key={o} onClick={()=>chooseFit(i)}>{o}</button>)}</div></>):skillDone?<><div className="quiz-progress">Your score</div><div className="quiz-score">{score} / {skillQs.length}</div><p>{score>=10?"Excellent. You already think like a professional.":score>=7?"Good foundation. A little practice will sharpen these skills.":"A great place to start. These are exactly the skills the programme teaches."}</p><p className="quiz-small">You will practise these scenarios with guided role-play and real workplace tasks in the SEFO programme.</p><button className="button" onClick={resetSkill}>Try again</button></>:<><div className="quiz-progress">Question {skillAt+1} of {skillQs.length} · {skillQs[skillAt].category}</div><div className="quiz-progress-bar"><span style={{width:(skillAt/skillQs.length*100)+"%"}}/></div><h3 className="quiz-question">{skillQs[skillAt].question}</h3><div className="quiz-options">{skillQs[skillAt].options.map((o,i)=><button key={o} disabled={answer!==null} className={"quiz-option"+(answer!==null&&i===skillQs[skillAt].answer?" correct":answer===i?" wrong":"")} onClick={()=>chooseAnswer(i)}>{o}</button>)}</div>{answer!==null&&<><div className="quiz-feedback"><strong>{answer===skillQs[skillAt].answer?"Correct.":"Not quite."}</strong> {skillQs[skillAt].why}</div><button className="button" onClick={nextSkill}>{skillAt===skillQs.length-1?"See my score":"Next question"}</button></>}</>}</div></div></section>
  <section className="section section-cream" id="outcomes"><div className="container"><div className="section-heading"><div className="eyebrow">Programme Outcomes</div><h2>What you will be able to do.</h2><p>By the end of SEFO&apos;s four-week programme, students should be able to:</p></div><ul className="outcome-list">{outcomes.map(x=><li key={x}>{x}</li>)}</ul></div></section>
