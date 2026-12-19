@@ -116,8 +116,63 @@ export default function Home(){
 </section>
 <section className="cohort-strip"><div className="container cohort-inner"><div><div className="eyebrow">Next Cohort</div><h2>Registration is open.</h2><p>Join the SEFO Digital Skills Programme: four weeks, live evening classes and a certificate on completion.</p></div><a className="button button-dark" href={SELAR} target="_blank" rel="noreferrer">Register Now ↗</a></div></section>
  <section className="stats-section"><div className="container stats-grid">{[["4","Weeks of training"],["3","Live sessions every week"],["3","Skill tracks in one programme"],["10","Digital tools introduced"]].map(([n,t])=><div className="stat" key={t}><strong>{n}</strong><span>{t}</span></div>)}</div></section>
- <section className="section" id="about"><div className="container about-grid"><div className="about-mark"><img src="/sefo-logo.jpg" alt="SEFO Digital Academy"/></div><div><div className="eyebrow">About SEFO</div><h2>Empowering learners for the digital world.</h2><p className="muted">SEFO Digital Academy helps learners develop practical digital workplace skills through structured training, guided activities, and supportive learning.</p><ul className="check-list"><li>Practical, career-focused training</li><li>Professional communication skills</li><li>Digital workplace tools</li><li>Certificate upon successful completion</li></ul><a className="text-link" href="#programmes">Explore Programmes →</a></div></div></section>
- <section className="section section-cream" id="programmes"><div className="container"><div className="section-heading"><div className="eyebrow">Our Programmes</div><h2>Skills for the digital workplace.</h2><p>Learn practical skills for your professional journey.</p></div><div className="programme-grid">{tracks.map(p=><article className="programme-card" key={p.title}><div className="programme-image">   <img src={p.image} alt={p.imageAlt} loading="lazy" /> </div><h3>{p.title}</h3><div className="card-sub">{p.subtitle}</div><p>{p.description}</p><ul className="mini-checks">{p.skills.map(s=><li key={s}>{s}</li>)}</ul></article>)}</div></div></section>
+
+<section className="section" id="about">
+  <div className="container about-grid">
+    <div className="about-mark">
+      <div className="about-visual">
+        <span className="about-visual-label">SEFO DIGITAL ACADEMY</span>
+        <h3>Skills for Today's Workplace. Confidence for Tomorrow.</h3>
+        <div className="about-visual-line"></div>
+        <p>
+          Learn practical skills. Build professional confidence.
+          Prepare for digital opportunities.
+        </p>
+        <div className="about-visual-footer">
+          <span>LEARN</span>
+          <span>GROW</span>
+          <span>SUCCEED</span>
+        </div>
+      </div>
+    </div>
+
+    <div className="about-content">
+      <div className="eyebrow">Who We Are</div>
+
+      <h2>
+        Empowering learners to thrive in the digital workplace.
+      </h2>
+
+      <p className="muted">
+        SEFO Digital Academy is a practical digital skills training
+        platform committed to preparing individuals for opportunities
+        in today's digital workplace. We help aspiring virtual
+        assistants, customer support professionals and digital
+        workers develop the knowledge, confidence and practical
+        skills needed to get started.
+      </p>
+
+      <p className="muted">
+        Through structured lessons, guided activities and practical
+        exposure to workplace tools, we make digital learning
+        accessible, relevant and career-focused.
+      </p>
+
+      <ul className="check-list">
+        <li>Practical, career-focused training</li>
+        <li>Professional communication and customer service skills</li>
+        <li>Exposure to essential digital workplace tools</li>
+        <li>Guided activities and practical learning</li>
+        <li>Certificate upon successful completion</li>
+      </ul>
+
+      <a className="button button-dark" href="#programmes">
+        Discover Our Programmes →
+      </a>
+    </div>
+  </div>
+</section>
+<section className="section section-cream" id="programmes"><div className="container"><div className="section-heading"><div className="eyebrow">Our Programmes</div><h2>Skills for the digital workplace.</h2><p>Learn practical skills for your professional journey.</p></div><div className="programme-grid">{tracks.map(p=><article className="programme-card" key={p.title}><div className="programme-image">   <img src={p.image} alt={p.imageAlt} loading="lazy" /> </div><h3>{p.title}</h3><div className="card-sub">{p.subtitle}</div><p>{p.description}</p><ul className="mini-checks">{p.skills.map(s=><li key={s}>{s}</li>)}</ul></article>)}</div></div></section>
  <section className="section" id="learning"><div className="container"><div className="section-heading"><div className="eyebrow">Your Learning Journey</div><h2>Four weeks. A stronger foundation.</h2><p>A structured learning experience with practical activities.</p></div><div className="week-list">{weeks.map((w,i)=><details className="week-item" key={w.tag} open={i===0}><summary><span className="week-tag">{w.tag}</span><span className="week-name">{w.title}</span></summary><div className="week-body"><p>{w.intro}</p><ul className="mini-checks">{w.items.map(x=><li key={x}>{x}</li>)}</ul></div></details>)}</div><p className="schedule-note">Google Classroom <span>•</span> Live evening sessions <span>•</span> Three times weekly</p></div></section>
  <section className="section section-cream" id="tools"><div className="container"><div className="section-heading"><div className="eyebrow">Tools You Will Learn</div><h2>The software remote teams use.</h2><p>Select a tool to see what you will use it for.</p></div><div className="tool-chips">{toolList.map(([name],i)=><button key={name} className={tool===i?"tool-chip active":"tool-chip"} aria-pressed={tool===i} onClick={()=>setTool(i)}>{name}</button>)}</div><div className="tool-panel" aria-live="polite"><h3>{toolList[tool][0]}</h3><p>{toolList[tool][1]}</p></div></div></section>
  <section className="section" id="careers"><div className="container"><div className="section-heading"><div className="eyebrow">Career Paths</div><h2>Where these skills can take you.</h2><p>Roles that use the skills you practise in the programme.</p></div><div className="career-grid">{careers.map(([t,d])=><article className="career-card" key={t}><span className="career-mark">↗</span><h3>{t}</h3><p>{d}</p></article>)}</div><p className="career-note">SEFO prepares you with practical skills, a CV and the start of a portfolio. Job offers depend on each employer.</p></div></section>
