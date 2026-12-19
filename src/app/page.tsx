@@ -349,7 +349,7 @@ export default function Home(){
         </div>
 
         <div className="tool-panel-content" key={tool}>
-          <div className="tool-panel-symbol">✦</div>
+         
           <h3>{toolList[tool][0]}</h3>
           <p>{toolList[tool][1]}</p>
         </div>
@@ -362,7 +362,7 @@ export default function Home(){
     </div>
 
     <div className="tools-bottom-note">
-      <span>✦</span>
+    
       Learn how to use these tools through guided lessons and practical activities.
     </div>
   </div>
