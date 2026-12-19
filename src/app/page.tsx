@@ -57,8 +57,64 @@ export default function Home(){
  return <>
  <header className="site-header"><div className="container nav-wrap"><a href="#home" className="brand"><img src="/sefo-logo.jpg" alt="SEFO Digital Academy logo"/><span>SEFO<small>DIGITAL ACADEMY</small></span></a><nav className={menu?"nav-links open":"nav-links"} aria-label="Main navigation">{nav.map(([t,h])=><a key={h} href={h} className={h==="/admin"?"nav-admin":""} onClick={()=>setMenu(false)}>{t}</a>)}</nav><a className="button nav-cta" href={SELAR} target="_blank" rel="noreferrer">Register Now</a><button className="menu-btn" onClick={()=>setMenu(v=>!v)} aria-label={menu?"Close menu":"Open menu"} aria-expanded={menu}><span/><span/><span/></button></div></header>
  <main><ScrollReveal/>
- <section className="hero" id="home"><div className="container hero-grid"><div><div className="eyebrow">Learn • Grow • Succeed</div><h1>Your Digital Career <span>Starts Here.</span></h1><p>Develop practical digital skills, build your confidence, and prepare for opportunities in today&apos;s digital workplace with SEFO Digital Academy.</p><div className="hero-actions"><a className="button" href={SELAR} target="_blank" rel="noreferrer">Start Your Journey</a><a className="button button-outline" href="#programmes">Explore Programmes</a></div><p className="hero-note">Four weeks of training <i/> Evening live classes <i/> Certification</p></div><div className="hero-logo"><img src="/sefo-logo.jpg" alt="Official SEFO Digital Academy logo"/></div></div></section>
- <section className="cohort-strip"><div className="container cohort-inner"><div><div className="eyebrow">Next Cohort</div><h2>Registration is open.</h2><p>Join the SEFO Digital Skills Programme: four weeks, live evening classes and a certificate on completion.</p></div><a className="button button-dark" href={SELAR} target="_blank" rel="noreferrer">Register Now ↗</a></div></section>
+
+<section className="hero" id="home">
+  <div className="container hero-grid">
+    <div className="hero-content">
+      <div className="eyebrow">
+        Learn • Grow • Succeed
+      </div>
+
+      <h1>
+        Build Your Skills.
+        <span> Shape Your Digital Career.</span>
+      </h1>
+
+      <p className="hero-description">
+        Ready to work remotely or build a career in the digital
+        workplace? SEFO Digital Academy equips you with practical
+        skills in virtual assistance, customer support and digital
+        workplace tools to help you take your next career step.
+      </p>
+
+      <div className="hero-actions">
+        <a
+          className="button"
+          href={SELAR}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Enrol in the Programme →
+        </a>
+
+        <a
+          className="button button-outline"
+          href="#programmes"
+        >
+          Explore What You'll Learn
+        </a>
+      </div>
+
+      <div className="hero-highlights">
+        <span>✓ Four-week training</span>
+        <span>✓ Live evening classes</span>
+        <span>✓ Certificate of completion</span>
+      </div>
+    </div>
+
+    <div className="hero-logo">
+      <img
+        src="/sefo-logo.jpg"
+        alt="SEFO Digital Academy official logo"
+      />
+      <div className="hero-logo-caption">
+        <strong>Learn Today. Work Tomorrow.</strong>
+        <span>Practical skills for the digital workplace.</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section className="cohort-strip"><div className="container cohort-inner"><div><div className="eyebrow">Next Cohort</div><h2>Registration is open.</h2><p>Join the SEFO Digital Skills Programme: four weeks, live evening classes and a certificate on completion.</p></div><a className="button button-dark" href={SELAR} target="_blank" rel="noreferrer">Register Now ↗</a></div></section>
  <section className="stats-section"><div className="container stats-grid">{[["4","Weeks of training"],["3","Live sessions every week"],["3","Skill tracks in one programme"],["10","Digital tools introduced"]].map(([n,t])=><div className="stat" key={t}><strong>{n}</strong><span>{t}</span></div>)}</div></section>
  <section className="section" id="about"><div className="container about-grid"><div className="about-mark"><img src="/sefo-logo.jpg" alt="SEFO Digital Academy"/></div><div><div className="eyebrow">About SEFO</div><h2>Empowering learners for the digital world.</h2><p className="muted">SEFO Digital Academy helps learners develop practical digital workplace skills through structured training, guided activities, and supportive learning.</p><ul className="check-list"><li>Practical, career-focused training</li><li>Professional communication skills</li><li>Digital workplace tools</li><li>Certificate upon successful completion</li></ul><a className="text-link" href="#programmes">Explore Programmes →</a></div></div></section>
  <section className="section section-cream" id="programmes"><div className="container"><div className="section-heading"><div className="eyebrow">Our Programmes</div><h2>Skills for the digital workplace.</h2><p>Learn practical skills for your professional journey.</p></div><div className="programme-grid">{tracks.map(p=><article className="programme-card" key={p.title}><div className="programme-image">   <img src={p.image} alt={p.imageAlt} loading="lazy" /> </div><h3>{p.title}</h3><div className="card-sub">{p.subtitle}</div><p>{p.description}</p><ul className="mini-checks">{p.skills.map(s=><li key={s}>{s}</li>)}</ul></article>)}</div></div></section>
