@@ -172,8 +172,74 @@ export default function Home(){
     </div>
   </div>
 </section>
-<section className="section section-cream" id="programmes"><div className="container"><div className="section-heading"><div className="eyebrow">Our Programmes</div><h2>Skills for the digital workplace.</h2><p>Learn practical skills for your professional journey.</p></div><div className="programme-grid">{tracks.map(p=><article className="programme-card" key={p.title}><div className="programme-image">   <img src={p.image} alt={p.imageAlt} loading="lazy" /> </div><h3>{p.title}</h3><div className="card-sub">{p.subtitle}</div><p>{p.description}</p><ul className="mini-checks">{p.skills.map(s=><li key={s}>{s}</li>)}</ul></article>)}</div></div></section>
- <section className="section" id="learning"><div className="container"><div className="section-heading"><div className="eyebrow">Your Learning Journey</div><h2>Four weeks. A stronger foundation.</h2><p>A structured learning experience with practical activities.</p></div><div className="week-list">{weeks.map((w,i)=><details className="week-item" key={w.tag} open={i===0}><summary><span className="week-tag">{w.tag}</span><span className="week-name">{w.title}</span></summary><div className="week-body"><p>{w.intro}</p><ul className="mini-checks">{w.items.map(x=><li key={x}>{x}</li>)}</ul></div></details>)}</div><p className="schedule-note">Google Classroom <span>•</span> Live evening sessions <span>•</span> Three times weekly</p></div></section>
+
+<section className="section section-cream" id="programmes">
+  <div className="container">
+    <div className="section-heading">
+      <div className="eyebrow">What You'll Learn</div>
+      <h2>Build practical skills for the digital workplace.</h2>
+      <p>
+        Explore the essential skills, tools and knowledge you need
+        to prepare for opportunities in today's digital workplace.
+      </p>
+    </div>
+
+    <div className="programme-grid">
+      {tracks.map((p, index) => (
+        <article className="programme-card" key={p.title}>
+          <div className="programme-image">
+            <img
+              src={p.image}
+              alt={p.imageAlt}
+              loading="lazy"
+            />
+            <span className="programme-number">
+              0{index + 1}
+            </span>
+          </div>
+
+          <div className="programme-card-content">
+            <div className="card-sub">{p.subtitle}</div>
+
+            <h3>{p.title}</h3>
+
+            <p>{p.description}</p>
+
+            <div className="skills-heading">
+              Skills you'll explore
+            </div>
+
+            <ul className="mini-checks">
+              {p.skills.map(s => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div className="programme-cta">
+      <div>
+        <h3>Ready to develop your digital skills?</h3>
+        <p>
+          Take the next step towards building your professional
+          future with SEFO Digital Academy.
+        </p>
+      </div>
+
+      <a
+        className="button button-dark"
+        href={SELAR}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Enrol Now →
+      </a>
+    </div>
+  </div>
+</section>
+<section className="section" id="learning"><div className="container"><div className="section-heading"><div className="eyebrow">Your Learning Journey</div><h2>Four weeks. A stronger foundation.</h2><p>A structured learning experience with practical activities.</p></div><div className="week-list">{weeks.map((w,i)=><details className="week-item" key={w.tag} open={i===0}><summary><span className="week-tag">{w.tag}</span><span className="week-name">{w.title}</span></summary><div className="week-body"><p>{w.intro}</p><ul className="mini-checks">{w.items.map(x=><li key={x}>{x}</li>)}</ul></div></details>)}</div><p className="schedule-note">Google Classroom <span>•</span> Live evening sessions <span>•</span> Three times weekly</p></div></section>
  <section className="section section-cream" id="tools"><div className="container"><div className="section-heading"><div className="eyebrow">Tools You Will Learn</div><h2>The software remote teams use.</h2><p>Select a tool to see what you will use it for.</p></div><div className="tool-chips">{toolList.map(([name],i)=><button key={name} className={tool===i?"tool-chip active":"tool-chip"} aria-pressed={tool===i} onClick={()=>setTool(i)}>{name}</button>)}</div><div className="tool-panel" aria-live="polite"><h3>{toolList[tool][0]}</h3><p>{toolList[tool][1]}</p></div></div></section>
  <section className="section" id="careers"><div className="container"><div className="section-heading"><div className="eyebrow">Career Paths</div><h2>Where these skills can take you.</h2><p>Roles that use the skills you practise in the programme.</p></div><div className="career-grid">{careers.map(([t,d])=><article className="career-card" key={t}><span className="career-mark">↗</span><h3>{t}</h3><p>{d}</p></article>)}</div><p className="career-note">SEFO prepares you with practical skills, a CV and the start of a portfolio. Job offers depend on each employer.</p></div></section>
  <section className="section quiz-section" id="quiz"><div className="container"><div className="section-heading"><div className="eyebrow">Quiz Corner</div><h2>Test yourself.</h2><p>Find the SEFO track that suits you, or try 12 workplace scenarios on handling angry customers and virtual assistant protocols.</p></div><div className="quiz-tabs"><button className={mode==="fit"?"quiz-tab active":"quiz-tab"} onClick={()=>{setMode("fit");resetFit();}}>Find your fit</button><button className={mode==="skills"?"quiz-tab active":"quiz-tab"} onClick={()=>{setMode("skills");resetSkill();}}>Test your skills</button></div><div className="quiz-box" aria-live="polite">{mode==="fit"?(fitDone?<><div className="quiz-progress">Your result</div><h3 className="quiz-result-title">{["Virtual Assistant","Customer Service and Support","Digital Workplace Tools"][best]}</h3><p>{["You are organised and dependable. Email management, scheduling and task planning may suit you well.","You communicate with patience and care. Handling enquiries, solving problems and supporting customers may suit you well.","You enjoy learning software. Task boards, team chat, meetings and online collaboration may suit you well."][best]}</p><p className="quiz-small">All three tracks are part of the one four-week SEFO programme (₦10,000).</p><button className="button" onClick={resetFit}>Retake the quiz</button></>:<><div className="quiz-progress">Question {fitAt+1} of {fitQs.length}</div><div className="quiz-progress-bar"><span style={{width:(fitAt/fitQs.length*100)+"%"}}/></div><h3 className="quiz-question">{fitQs[fitAt].question}</h3><div className="quiz-options">{fitQs[fitAt].options.map((o,i)=><button className="quiz-option" key={o} onClick={()=>chooseFit(i)}>{o}</button>)}</div></>):skillDone?<><div className="quiz-progress">Your score</div><div className="quiz-score">{score} / {skillQs.length}</div><p>{score>=10?"Excellent. You already think like a professional.":score>=7?"Good foundation. A little practice will sharpen these skills.":"A great place to start. These are exactly the skills the programme teaches."}</p><p className="quiz-small">You will practise these scenarios with guided role-play and real workplace tasks in the SEFO programme.</p><button className="button" onClick={resetSkill}>Try again</button></>:<><div className="quiz-progress">Question {skillAt+1} of {skillQs.length} · {skillQs[skillAt].category}</div><div className="quiz-progress-bar"><span style={{width:(skillAt/skillQs.length*100)+"%"}}/></div><h3 className="quiz-question">{skillQs[skillAt].question}</h3><div className="quiz-options">{skillQs[skillAt].options.map((o,i)=><button key={o} disabled={answer!==null} className={"quiz-option"+(answer!==null&&i===skillQs[skillAt].answer?" correct":answer===i?" wrong":"")} onClick={()=>chooseAnswer(i)}>{o}</button>)}</div>{answer!==null&&<><div className="quiz-feedback"><strong>{answer===skillQs[skillAt].answer?"Correct.":"Not quite."}</strong> {skillQs[skillAt].why}</div><button className="button" onClick={nextSkill}>{skillAt===skillQs.length-1?"See my score":"Next question"}</button></>}</>}</div></div></section>
