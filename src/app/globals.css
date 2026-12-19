@@ -28,3 +28,22 @@
 .admin-muted{color:var(--muted);font-size:13px}.admin-action.danger{color:#9d3028;border-color:#e7c2bd}
 @media(max-width:650px){.testimonial-carousel{grid-template-columns:34px minmax(0,1fr) 34px;gap:6px}.testimonial-arrow{width:32px;height:32px;font-size:22px}.testimonial-photo{height:64vw}.admin-panel{padding:16px}.admin-top{align-items:flex-start;flex-direction:column}}
 [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}[data-reveal][data-revealed]{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}}
+.programme-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.programme-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.programme-card:hover .programme-image img {
+  transform: scale(1.04);
+}
