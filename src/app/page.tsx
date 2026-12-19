@@ -397,14 +397,11 @@ export default function Home(){
             <span className="career-number">
               {String(i + 1).padStart(2, "0")}
             </span>
-            <span className="career-mark">↗</span>
+          
           </div>
           <h3>{t}</h3>
           <p>{d}</p>
-          <div className="career-card-footer">
-            <span>EXPLORE THIS CAREER PATH</span>
-            <span>→</span>
-          </div>
+          
         </article>
       ))}
     </div>
