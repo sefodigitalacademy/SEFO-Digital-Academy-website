@@ -303,8 +303,71 @@ export default function Home(){
     </div>
   </div>
 </section>
-<section className="section section-cream" id="tools"><div className="container"><div className="section-heading"><div className="eyebrow">Tools You Will Learn</div><h2>The software remote teams use.</h2><p>Select a tool to see what you will use it for.</p></div><div className="tool-chips">{toolList.map(([name],i)=><button key={name} className={tool===i?"tool-chip active":"tool-chip"} aria-pressed={tool===i} onClick={()=>setTool(i)}>{name}</button>)}</div><div className="tool-panel" aria-live="polite"><h3>{toolList[tool][0]}</h3><p>{toolList[tool][1]}</p></div></div></section>
- <section className="section" id="careers"><div className="container"><div className="section-heading"><div className="eyebrow">Career Paths</div><h2>Where these skills can take you.</h2><p>Roles that use the skills you practise in the programme.</p></div><div className="career-grid">{careers.map(([t,d])=><article className="career-card" key={t}><span className="career-mark">↗</span><h3>{t}</h3><p>{d}</p></article>)}</div><p className="career-note">SEFO prepares you with practical skills, a CV and the start of a portfolio. Job offers depend on each employer.</p></div></section>
+
+<section className="section section-cream tools-section" id="tools">
+  <div className="container">
+    <div className="section-heading">
+      <div className="eyebrow">Tools You Will Learn</div>
+      <h2>Get familiar with the tools of the digital workplace.</h2>
+      <p>
+        Explore the software used by remote professionals and discover
+        how each tool supports everyday digital work.
+      </p>
+    </div>
+
+    <div className="tools-showcase">
+      <div className="tools-sidebar">
+        <div className="tools-sidebar-heading">
+          <span>EXPLORE THE TOOLS</span>
+          <span>{toolList.length} TOOLS</span>
+        </div>
+
+        <div className="tool-chips">
+          {toolList.map(([name], i) => (
+            <button
+              key={name}
+              className={tool === i ? "tool-chip active" : "tool-chip"}
+              aria-pressed={tool === i}
+              onClick={() => setTool(i)}
+            >
+              <span className="tool-chip-number">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span>{name}</span>
+              <span className="tool-chip-arrow">→</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="tool-panel" aria-live="polite">
+        <div className="tool-panel-top">
+          <span className="tool-panel-label">FEATURED TOOL</span>
+          <span className="tool-panel-count">
+            {String(tool + 1).padStart(2, "0")} / {String(toolList.length).padStart(2, "0")}
+          </span>
+        </div>
+
+        <div className="tool-panel-content" key={tool}>
+          <div className="tool-panel-symbol">✦</div>
+          <h3>{toolList[tool][0]}</h3>
+          <p>{toolList[tool][1]}</p>
+        </div>
+
+        <div className="tool-panel-footer">
+          <span>Practical digital skills</span>
+          <span>SEFO DIGITAL ACADEMY</span>
+        </div>
+      </div>
+    </div>
+
+    <div className="tools-bottom-note">
+      <span>✦</span>
+      Learn how to use these tools through guided lessons and practical activities.
+    </div>
+  </div>
+</section>
+<section className="section" id="careers"><div className="container"><div className="section-heading"><div className="eyebrow">Career Paths</div><h2>Where these skills can take you.</h2><p>Roles that use the skills you practise in the programme.</p></div><div className="career-grid">{careers.map(([t,d])=><article className="career-card" key={t}><span className="career-mark">↗</span><h3>{t}</h3><p>{d}</p></article>)}</div><p className="career-note">SEFO prepares you with practical skills, a CV and the start of a portfolio. Job offers depend on each employer.</p></div></section>
  <section className="section quiz-section" id="quiz"><div className="container"><div className="section-heading"><div className="eyebrow">Quiz Corner</div><h2>Test yourself.</h2><p>Find the SEFO track that suits you, or try 12 workplace scenarios on handling angry customers and virtual assistant protocols.</p></div><div className="quiz-tabs"><button className={mode==="fit"?"quiz-tab active":"quiz-tab"} onClick={()=>{setMode("fit");resetFit();}}>Find your fit</button><button className={mode==="skills"?"quiz-tab active":"quiz-tab"} onClick={()=>{setMode("skills");resetSkill();}}>Test your skills</button></div><div className="quiz-box" aria-live="polite">{mode==="fit"?(fitDone?<><div className="quiz-progress">Your result</div><h3 className="quiz-result-title">{["Virtual Assistant","Customer Service and Support","Digital Workplace Tools"][best]}</h3><p>{["You are organised and dependable. Email management, scheduling and task planning may suit you well.","You communicate with patience and care. Handling enquiries, solving problems and supporting customers may suit you well.","You enjoy learning software. Task boards, team chat, meetings and online collaboration may suit you well."][best]}</p><p className="quiz-small">All three tracks are part of the one four-week SEFO programme (₦10,000).</p><button className="button" onClick={resetFit}>Retake the quiz</button></>:<><div className="quiz-progress">Question {fitAt+1} of {fitQs.length}</div><div className="quiz-progress-bar"><span style={{width:(fitAt/fitQs.length*100)+"%"}}/></div><h3 className="quiz-question">{fitQs[fitAt].question}</h3><div className="quiz-options">{fitQs[fitAt].options.map((o,i)=><button className="quiz-option" key={o} onClick={()=>chooseFit(i)}>{o}</button>)}</div></>):skillDone?<><div className="quiz-progress">Your score</div><div className="quiz-score">{score} / {skillQs.length}</div><p>{score>=10?"Excellent. You already think like a professional.":score>=7?"Good foundation. A little practice will sharpen these skills.":"A great place to start. These are exactly the skills the programme teaches."}</p><p className="quiz-small">You will practise these scenarios with guided role-play and real workplace tasks in the SEFO programme.</p><button className="button" onClick={resetSkill}>Try again</button></>:<><div className="quiz-progress">Question {skillAt+1} of {skillQs.length} · {skillQs[skillAt].category}</div><div className="quiz-progress-bar"><span style={{width:(skillAt/skillQs.length*100)+"%"}}/></div><h3 className="quiz-question">{skillQs[skillAt].question}</h3><div className="quiz-options">{skillQs[skillAt].options.map((o,i)=><button key={o} disabled={answer!==null} className={"quiz-option"+(answer!==null&&i===skillQs[skillAt].answer?" correct":answer===i?" wrong":"")} onClick={()=>chooseAnswer(i)}>{o}</button>)}</div>{answer!==null&&<><div className="quiz-feedback"><strong>{answer===skillQs[skillAt].answer?"Correct.":"Not quite."}</strong> {skillQs[skillAt].why}</div><button className="button" onClick={nextSkill}>{skillAt===skillQs.length-1?"See my score":"Next question"}</button></>}</>}</div></div></section>
  <section className="section section-cream" id="outcomes"><div className="container"><div className="section-heading"><div className="eyebrow">Programme Outcomes</div><h2>What you will be able to do.</h2><p>By the end of SEFO&apos;s four-week programme, students should be able to:</p></div><ul className="outcome-list">{outcomes.map(x=><li key={x}>{x}</li>)}</ul></div></section>
  <section className="section" id="testimonials"><div className="container"><div className="section-heading"><div className="eyebrow">Student Testimonials</div><h2>Experiences Worth Sharing.</h2></div>{testimonialPhotos.length?<div className="testimonial-carousel"><button className="testimonial-arrow" aria-label="Previous photo" onClick={()=>goToTestimonial(testimonialIndex-1)}>‹</button><div className="testimonial-track" ref={testimonialTrack} onScroll={onTestimonialScroll} tabIndex={0} role="region" aria-label="Learner testimonial photos, scroll horizontally">{testimonialPhotos.map((src,i)=><img key={src+i} className="testimonial-photo" src={src} alt={"SEFO Digital Academy learner testimonial "+(i+1)+" of "+testimonialPhotos.length} loading={i===0?"eager":"lazy"} draggable={false}/>)}</div><button className="testimonial-arrow" aria-label="Next photo" onClick={()=>goToTestimonial(testimonialIndex+1)}>›</button>{testimonialPhotos.length>1&&<div className="testimonial-dots">{testimonialPhotos.map((_,i)=><button key={i} aria-label={"Show photo "+(i+1)} aria-current={i===testimonialIndex} className={i===testimonialIndex?"active":""} onClick={()=>goToTestimonial(i)}/>)}</div>}</div>:<p className="testimonial-empty">Learner photos will appear here when published.</p>}</div></section>
