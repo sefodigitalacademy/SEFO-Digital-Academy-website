@@ -1071,3 +1071,14 @@ footer {
 .week-item > summary::-webkit-details-marker {
   display: none;
 }
+
+.week-list .week-item > summary::before,
+.week-list .week-item > summary::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+.week-list .week-item > summary .week-toggle {
+  display: flex !important;
+}
