@@ -1082,3 +1082,241 @@ footer {
 .week-list .week-item > summary .week-toggle {
   display: flex !important;
 }
+
+/* TOOLS SECTION UPGRADE */
+
+.tools-showcase {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: stretch;
+  margin-top: 38px;
+}
+
+.tools-sidebar {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 23px;
+}
+
+.tools-sidebar-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 17px;
+}
+
+.tools-sidebar-heading span:last-child {
+  color: var(--gold-deep);
+}
+
+.tools-sidebar .tool-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.tools-sidebar .tool-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.tool-chip-number {
+  color: var(--gold-deep);
+  font-size: 9px;
+  flex-shrink: 0;
+}
+
+.tool-chip-arrow {
+  margin-left: auto;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.tools-sidebar .tool-chip:hover .tool-chip-arrow,
+.tools-sidebar .tool-chip.active .tool-chip-arrow {
+  opacity: 1;
+}
+
+.tools-sidebar .tool-chip:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.tools-sidebar .tool-chip.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+.tools-sidebar .tool-chip.active .tool-chip-number,
+.tools-sidebar .tool-chip.active .tool-chip-arrow {
+  color: var(--gold);
+}
+
+.tools-sidebar .tool-chip.active .tool-chip-arrow {
+  opacity: 1;
+}
+
+.tools-showcase .tool-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 310px;
+  padding: 28px;
+  margin: 0;
+  background: var(--navy);
+  color: #fff;
+  border: 0;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+}
+
+.tools-showcase .tool-panel::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(215, 182, 109, 0.2);
+  border-radius: 50%;
+  right: -90px;
+  bottom: -100px;
+  pointer-events: none;
+}
+
+.tool-panel-top,
+.tool-panel-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.tool-panel-label,
+.tool-panel-count {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.tool-panel-content {
+  position: relative;
+  z-index: 1;
+  animation: toolFadeIn 0.3s ease;
+}
+
+.tool-panel-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(215, 182, 109, 0.14);
+  color: var(--gold);
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.tool-panel-content h3 {
+  color: #fff;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 29px;
+  font-weight: 500;
+  margin: 0 0 13px;
+}
+
+.tool-panel-content p {
+  color: rgba(255,255,255,0.78);
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 440px;
+}
+
+.tool-panel-footer {
+  padding-top: 17px;
+  border-top: 1px solid rgba(255,255,255,0.16);
+  color: rgba(255,255,255,0.65);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.tools-bottom-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tools-bottom-note span {
+  color: var(--gold-deep);
+}
+
+@keyframes toolFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 800px) {
+  .tools-showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .tools-showcase .tool-panel {
+    min-height: 270px;
+  }
+}
+
+@media (max-width: 500px) {
+  .tools-sidebar {
+    padding: 16px;
+  }
+
+  .tools-sidebar .tool-chips {
+    grid-template-columns: 1fr;
+  }
+
+  .tools-showcase .tool-panel {
+    padding: 23px;
+  }
+
+  .tool-panel-content h3 {
+    font-size: 25px;
+  }
+
+  .tool-panel-footer {
+    font-size: 8px;
+  }
+}
