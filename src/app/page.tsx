@@ -267,7 +267,7 @@ export default function Home(){
 
       <div className="week-list">
         {weeks.map((w, i) => (
-          <details className="week-item" key={w.tag} open={i === 0}>
+          <details className="week-item" key={w.tag} 
             <summary>
               <span className="week-tag">{w.tag}</span>
               <span className="week-name">{w.title}</span>
