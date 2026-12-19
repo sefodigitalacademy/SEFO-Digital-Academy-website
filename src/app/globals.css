@@ -471,3 +471,73 @@ footer {
   }
 }
 
+
+/* Hero section refinements */
+.hero-content {
+  max-width: 620px;
+}
+
+.hero-description {
+  font-size: 16px;
+  line-height: 1.9;
+  color: #DCE3ED;
+  max-width: 570px;
+}
+
+.hero-content h1 span {
+  display: block;
+}
+
+.hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 26px;
+}
+
+.hero-highlights span {
+  color: #E4E9F0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero-logo {
+  width: 100%;
+}
+
+.hero-logo-caption {
+  text-align: center;
+  padding: 15px 5px 3px;
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+}
+
+.hero-logo-caption strong {
+  display: block;
+  color: var(--navy);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.hero-logo-caption span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+@media (max-width: 520px) {
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-highlights {
+    display: grid;
+    gap: 10px;
+  }
+
+  .hero-logo-caption strong {
+    font-size: 17px;
+  }
+}
