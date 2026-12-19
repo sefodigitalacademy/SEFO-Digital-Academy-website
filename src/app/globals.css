@@ -1059,3 +1059,15 @@ footer {
     padding: 20px;
   }
 }
+
+.week-item > summary {
+  list-style: none;
+}
+
+.week-item > summary::marker {
+  content: "";
+}
+
+.week-item > summary::-webkit-details-marker {
+  display: none;
+}
