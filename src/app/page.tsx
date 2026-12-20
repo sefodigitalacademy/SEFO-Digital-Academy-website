@@ -23,7 +23,7 @@ const toolList: [string, string, string][] = [
   [
     "Google Workspace",
     "Gmail, Google Docs, Sheets, Drive and Calendar. Used for email, documents, spreadsheets, file storage and scheduling.",
-    <svg >xmlns="http://www.w3.org/2000/svg"</svg>
+    "/images/google-workspace.png"
     
   ],
   [
