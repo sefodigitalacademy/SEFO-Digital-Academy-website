@@ -1506,3 +1506,21 @@ footer {
     min-height: 200px;
   }
 }
+
+.tool-panel-image {
+  width: 85px;
+  height: 85px;
+  padding: 15px;
+  background: #fff;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.tool-panel-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
