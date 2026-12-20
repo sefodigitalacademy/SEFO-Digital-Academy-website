@@ -58,7 +58,7 @@ const toolList: [string, string, string][] = [
   [
     "LinkedIn",
     "Professional branding and networking. Present your skills to employers and clients.",
-    "https://commons.wikimedia.org/wiki/File:LinkedIn_icon.svg"
+    "http://www.w3.org/2000/svg"
   ],
   [
     "Canva",
