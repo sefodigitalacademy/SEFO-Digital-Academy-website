@@ -359,7 +359,12 @@ export default function Home(){
             {String(tool + 1).padStart(2, "0")} / {String(toolList.length).padStart(2, "0")}
           </span>
         </div>
-
+<div className="tool-panel-image">
+  <img
+    src={toolList[tool][2]}
+    alt={`${toolList[tool][0]} logo`}
+  />
+</div>
         <div className="tool-panel-content" key={tool}>
          
           <h3>{toolList[tool][0]}</h3>
