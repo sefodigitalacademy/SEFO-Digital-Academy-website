@@ -18,18 +18,60 @@ const weeks:Week[]=[
 {tag:"WEEK 03",title:"Practise Your Skills",intro:"Apply knowledge through guided practical activities.",items:["Practical customer support scenarios and role-play","Support tickets, live chat and email support","Complaint handling and conflict resolution","Calendar management, research and data entry tasks","Assignments based on real-world workplace scenarios"]},
 {tag:"WEEK 04",title:"Review and Complete",intro:"Review learning and meet programme requirements.",items:["Review of virtual assistant, support and tool skills","Escalating and documenting customer issues","CV preparation","Starting your portfolio for remote job applications","Meeting the requirements for your certificate"]}];
 
+
 const toolList: [string, string, string][] = [
-  ["Google Workspace", "Gmail, Google Docs, Sheets, Drive and Calendar. Used for email, documents, spreadsheets, file storage and scheduling.", "https://cdn.simpleicons.org/googleworkspace"],
-  ["Trello", "Task and project management. Organise work on boards and track progress from start to finish.", "https://cdn.simpleicons.org/trello"],
-  ["Asana", "Task and project management. Plan projects, assign tasks and follow deadlines.", "https://cdn.simpleicons.org/asana"],
-  ["Slack", "Team communication and collaboration. Message teammates and keep conversations organised.", "https://cdn.simpleicons.org/slack"],
-  ["Zoom", "Virtual meetings. Join, host and coordinate online meetings.", "https://cdn.simpleicons.org/zoom"],
-  ["Google Meet", "Virtual meetings. Hold video calls with clients and teams.", "https://cdn.simpleicons.org/googlemeet"],
-  ["Zendesk", "Customer support tickets and help desks. Track, answer and close customer requests.", "https://cdn.simpleicons.org/zendesk"],
-  ["LinkedIn", "Professional branding and networking. Present your skills to employers and clients.", "https://cdn.simpleicons.org/linkedin"],
-  ["Canva", "Basic business documents and visual content. Create simple designs, documents and graphics.", "https://cdn.simpleicons.org/canva"],
-  ["CRM tools", "Manage contacts, leads and customer information. Keep track of who you have spoken to and what comes next.", "https://cdn.simpleicons.org/salesforce"]
+  [
+    "Google Workspace",
+    "Gmail, Google Docs, Sheets, Drive and Calendar. Used for email, documents, spreadsheets, file storage and scheduling.",
+    "https://cdn.simpleicons.org/googleworkspace/4285F4"
+  ],
+  [
+    "Trello",
+    "Task and project management. Organise work on boards and track progress from start to finish.",
+    "https://cdn.simpleicons.org/trello/0052CC"
+  ],
+  [
+    "Asana",
+    "Task and project management. Plan projects, assign tasks and follow deadlines.",
+    "https://cdn.simpleicons.org/asana/F06A6A"
+  ],
+  [
+    "Slack",
+    "Team communication and collaboration. Message teammates and keep conversations organised.",
+    "https://cdn.simpleicons.org/slack/4A154B"
+  ],
+  [
+    "Zoom",
+    "Virtual meetings. Join, host and coordinate online meetings.",
+    "https://cdn.simpleicons.org/zoom/2D8CFF"
+  ],
+  [
+    "Google Meet",
+    "Virtual meetings. Hold video calls with clients and teams.",
+    "https://cdn.simpleicons.org/googlemeet/00897B"
+  ],
+  [
+    "Zendesk",
+    "Customer support tickets and help desks. Track, answer and close customer requests.",
+    "https://cdn.simpleicons.org/zendesk/03363D"
+  ],
+  [
+    "LinkedIn",
+    "Professional branding and networking. Present your skills to employers and clients.",
+    "https://cdn.simpleicons.org/linkedin/0A66C2"
+  ],
+  [
+    "Canva",
+    "Basic business documents and visual content. Create simple designs, documents and graphics.",
+    "https://cdn.simpleicons.org/canva/00C4CC"
+  ],
+  [
+    "CRM tools",
+    "Manage contacts, leads and customer information. Keep track of who you have spoken to and what comes next.",
+    "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/contact-round.svg"
+  ]
 ];
+
 const careers:[string,string][]=[["Virtual Assistant","Support business owners and executives with email, calendars, files and daily planning."],["Customer Support Representative","Answer customer enquiries by email, chat and phone, and resolve complaints professionally."],["Live Chat and Email Support Agent","Handle customer conversations in writing, using tickets and help desk tools."],["Remote Administrative Assistant","Keep remote teams organised with meeting notes, documents and task tracking."],["Data Entry and Research Assistant","Gather information online and keep records accurate and well organised."],["Lead Generation Assistant","Research prospects and support sales teams with contact lists and follow-ups."]];
 const outcomes=["Perform basic virtual assistant and administrative tasks.","Communicate professionally with customers and clients.","Use digital tools to organise work, manage tasks and collaborate remotely.","Complete practical assignments based on real-world workplace scenarios.","Prepare a CV and begin building a portfolio for remote job applications."];
 type FitQ={question:string;options:string[]};
