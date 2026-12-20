@@ -491,8 +491,183 @@ export default function Home(){
     </div>
   </div>
 </section>
-<section className="section quiz-section" id="quiz"><div className="container"><div className="section-heading"><div className="eyebrow">Quiz Corner</div><h2>Test yourself.</h2><p>Find the SEFO track that suits you, or try 12 workplace scenarios on handling angry customers and virtual assistant protocols.</p></div><div className="quiz-tabs"><button className={mode==="fit"?"quiz-tab active":"quiz-tab"} onClick={()=>{setMode("fit");resetFit();}}>Find your fit</button><button className={mode==="skills"?"quiz-tab active":"quiz-tab"} onClick={()=>{setMode("skills");resetSkill();}}>Test your skills</button></div><div className="quiz-box" aria-live="polite">{mode==="fit"?(fitDone?<><div className="quiz-progress">Your result</div><h3 className="quiz-result-title">{["Virtual Assistant","Customer Service and Support","Digital Workplace Tools"][best]}</h3><p>{["You are organised and dependable. Email management, scheduling and task planning may suit you well.","You communicate with patience and care. Handling enquiries, solving problems and supporting customers may suit you well.","You enjoy learning software. Task boards, team chat, meetings and online collaboration may suit you well."][best]}</p><p className="quiz-small">All three tracks are part of the one four-week SEFO programme (₦10,000).</p><button className="button" onClick={resetFit}>Retake the quiz</button></>:<><div className="quiz-progress">Question {fitAt+1} of {fitQs.length}</div><div className="quiz-progress-bar"><span style={{width:(fitAt/fitQs.length*100)+"%"}}/></div><h3 className="quiz-question">{fitQs[fitAt].question}</h3><div className="quiz-options">{fitQs[fitAt].options.map((o,i)=><button className="quiz-option" key={o} onClick={()=>chooseFit(i)}>{o}</button>)}</div></>):skillDone?<><div className="quiz-progress">Your score</div><div className="quiz-score">{score} / {skillQs.length}</div><p>{score>=10?"Excellent. You already think like a professional.":score>=7?"Good foundation. A little practice will sharpen these skills.":"A great place to start. These are exactly the skills the programme teaches."}</p><p className="quiz-small">You will practise these scenarios with guided role-play and real workplace tasks in the SEFO programme.</p><button className="button" onClick={resetSkill}>Try again</button></>:<><div className="quiz-progress">Question {skillAt+1} of {skillQs.length} · {skillQs[skillAt].category}</div><div className="quiz-progress-bar"><span style={{width:(skillAt/skillQs.length*100)+"%"}}/></div><h3 className="quiz-question">{skillQs[skillAt].question}</h3><div className="quiz-options">{skillQs[skillAt].options.map((o,i)=><button key={o} disabled={answer!==null} className={"quiz-option"+(answer!==null&&i===skillQs[skillAt].answer?" correct":answer===i?" wrong":"")} onClick={()=>chooseAnswer(i)}>{o}</button>)}</div>{answer!==null&&<><div className="quiz-feedback"><strong>{answer===skillQs[skillAt].answer?"Correct.":"Not quite."}</strong> {skillQs[skillAt].why}</div><button className="button" onClick={nextSkill}>{skillAt===skillQs.length-1?"See my score":"Next question"}</button></>}</>}</div></div></section>
- <section className="section section-cream" id="outcomes"><div className="container"><div className="section-heading"><div className="eyebrow">Programme Outcomes</div><h2>What you will be able to do.</h2><p>By the end of SEFO&apos;s four-week programme, students should be able to:</p></div><ul className="outcome-list">{outcomes.map(x=><li key={x}>{x}</li>)}</ul></div></section>
+
+<section className="section quiz-section" id="quiz">
+  <div className="container">
+    <div className="section-heading">
+      <div className="eyebrow">SEFO Interactive Learning</div>
+      <h2>Discover what you know.</h2>
+      <p>
+        Explore your strengths and test your knowledge of virtual
+        assistance, customer support and digital workplace tools.
+      </p>
+    </div>
+
+    <div className="quiz-intro">
+      <div className="quiz-intro-content">
+        <span className="quiz-intro-label">THE SEFO QUIZ EXPERIENCE</span>
+        <h3>Learn something about yourself.</h3>
+        <p>
+          Take a quick quiz, explore workplace scenarios and discover
+          how ready you are for the digital workplace.
+        </p>
+      </div>
+      <div className="quiz-intro-decoration">
+        <span>Q</span>
+        <small>LEARN · PRACTISE · GROW</small>
+      </div>
+    </div>
+
+    <div className="quiz-tabs">
+      <button
+        className={mode === "fit" ? "quiz-tab active" : "quiz-tab"}
+        onClick={() => { setMode("fit"); resetFit(); }}
+      >
+        <span className="quiz-tab-number">01</span>
+        <span>
+          <strong>Find your fit</strong>
+          <small>Discover your strengths</small>
+        </span>
+        <span className="quiz-tab-arrow">→</span>
+      </button>
+
+      <button
+        className={mode === "skills" ? "quiz-tab active" : "quiz-tab"}
+        onClick={() => { setMode("skills"); resetSkill(); }}
+      >
+        <span className="quiz-tab-number">02</span>
+        <span>
+          <strong>Test your skills</strong>
+          <small>Explore workplace scenarios</small>
+        </span>
+        <span className="quiz-tab-arrow">→</span>
+      </button>
+    </div>
+
+    <div className="quiz-box" aria-live="polite">
+      {mode === "fit" ? (
+        fitDone ? (
+          <>
+            <div className="quiz-progress">YOUR RESULT</div>
+            <div className="quiz-result-icon">✦</div>
+            <h3 className="quiz-result-title">
+              {["Virtual Assistant", "Customer Service and Support", "Digital Workplace Tools"][best]}
+            </h3>
+            <p>
+              {[
+                "You are organised and dependable. Email management, scheduling and task planning may suit you well.",
+                "You communicate with patience and care. Handling enquiries, solving problems and supporting customers may suit you well.",
+                "You enjoy learning software. Task boards, team chat, meetings and online collaboration may suit you well."
+              ][best]}
+            </p>
+            <p className="quiz-small">
+              All three tracks are part of the one four-week SEFO programme (₦10,000).
+            </p>
+            <button className="button" onClick={resetFit}>Retake the quiz →</button>
+          </>
+        ) : (
+          <>
+            <div className="quiz-question-top">
+              <div>
+                <div className="quiz-progress">FIND YOUR FIT</div>
+                <span className="quiz-step">Question {fitAt + 1} of {fitQs.length}</span>
+              </div>
+              <span className="quiz-question-count">
+                {String(fitAt + 1).padStart(2, "0")}
+              </span>
+            </div>
+            <div className="quiz-progress-bar">
+              <span style={{ width: ((fitAt + 1) / fitQs.length * 100) + "%" }} />
+            </div>
+            <h3 className="quiz-question">{fitQs[fitAt].question}</h3>
+            <p className="quiz-instruction">Choose the option that best describes you.</p>
+            <div className="quiz-options">
+              {fitQs[fitAt].options.map((o, i) => (
+                <button className="quiz-option" key={o} onClick={() => chooseFit(i)}>
+                  <span className="quiz-option-letter">{String.fromCharCode(65 + i)}</span>
+                  <span>{o}</span>
+                  <span className="quiz-option-arrow">→</span>
+                </button>
+              ))}
+            </div>
+          </>
+        )
+      ) : skillDone ? (
+        <>
+          <div className="quiz-progress">QUIZ COMPLETED</div>
+          <div className="quiz-score">{score}<span> / {skillQs.length}</span></div>
+          <h3 className="quiz-result-title">Your results are ready.</h3>
+          <p>
+            {score >= 10
+              ? "Excellent. You already think like a professional."
+              : score >= 7
+              ? "Good foundation. A little practice will sharpen these skills."
+              : "A great place to start. These are exactly the skills the programme teaches."}
+          </p>
+          <p className="quiz-small">
+            You will practise these scenarios with guided role-play and real workplace tasks in the SEFO programme.
+          </p>
+          <button className="button" onClick={resetSkill}>Try again →</button>
+        </>
+      ) : (
+        <>
+          <div className="quiz-question-top">
+            <div>
+              <div className="quiz-progress">TEST YOUR SKILLS</div>
+              <span className="quiz-step">
+                Question {skillAt + 1} of {skillQs.length} · {skillQs[skillAt].category}
+              </span>
+            </div>
+            <span className="quiz-question-count">
+              {String(skillAt + 1).padStart(2, "0")}
+            </span>
+          </div>
+          <div className="quiz-progress-bar">
+            <span style={{ width: ((skillAt + 1) / skillQs.length * 100) + "%" }} />
+          </div>
+          <h3 className="quiz-question">{skillQs[skillAt].question}</h3>
+          <p className="quiz-instruction">Select the best answer to continue.</p>
+          <div className="quiz-options">
+            {skillQs[skillAt].options.map((o, i) => (
+              <button
+                key={o}
+                disabled={answer !== null}
+                className={
+                  "quiz-option" +
+                  (answer !== null && i === skillQs[skillAt].answer
+                    ? " correct"
+                    : answer === i ? " wrong" : "")
+                }
+                onClick={() => chooseAnswer(i)}
+              >
+                <span className="quiz-option-letter">{String.fromCharCode(65 + i)}</span>
+                <span>{o}</span>
+                <span className="quiz-option-arrow">→</span>
+              </button>
+            ))}
+          </div>
+          {answer !== null && (
+            <>
+              <div className="quiz-feedback">
+                <strong>{answer === skillQs[skillAt].answer ? "Correct!" : "Not quite."}</strong>
+                {" "}{skillQs[skillAt].why}
+              </div>
+              <button className="button" onClick={nextSkill}>
+                {skillAt === skillQs.length - 1 ? "See my score →" : "Next question →"}
+              </button>
+            </>
+          )}
+        </>
+      )}
+    </div>
+
+    <div className="quiz-bottom-note">
+      <span>✦</span>
+      <p>Every question is an opportunity to learn. Keep exploring and building your confidence.</p>
+    </div>
+  </div>
+</section>
+<section className="section section-cream" id="outcomes"><div className="container"><div className="section-heading"><div className="eyebrow">Programme Outcomes</div><h2>What you will be able to do.</h2><p>By the end of SEFO&apos;s four-week programme, students should be able to:</p></div><ul className="outcome-list">{outcomes.map(x=><li key={x}>{x}</li>)}</ul></div></section>
  <section className="section" id="testimonials"><div className="container"><div className="section-heading"><div className="eyebrow">Student Testimonials</div><h2>Experiences Worth Sharing.</h2></div>{testimonialPhotos.length?<div className="testimonial-carousel"><button className="testimonial-arrow" aria-label="Previous photo" onClick={()=>goToTestimonial(testimonialIndex-1)}>‹</button><div className="testimonial-track" ref={testimonialTrack} onScroll={onTestimonialScroll} tabIndex={0} role="region" aria-label="Learner testimonial photos, scroll horizontally">{testimonialPhotos.map((src,i)=><img key={src+i} className="testimonial-photo" src={src} alt={"SEFO Digital Academy learner testimonial "+(i+1)+" of "+testimonialPhotos.length} loading={i===0?"eager":"lazy"} draggable={false}/>)}</div><button className="testimonial-arrow" aria-label="Next photo" onClick={()=>goToTestimonial(testimonialIndex+1)}>›</button>{testimonialPhotos.length>1&&<div className="testimonial-dots">{testimonialPhotos.map((_,i)=><button key={i} aria-label={"Show photo "+(i+1)} aria-current={i===testimonialIndex} className={i===testimonialIndex?"active":""} onClick={()=>goToTestimonial(i)}/>)}</div>}</div>:<p className="testimonial-empty">Learner photos will appear here when published.</p>}</div></section>
  <section className="section pricing-section" id="pricing"><div className="container"><div className="section-heading"><div className="eyebrow">Programme Fee</div><h2>Invest in Your Digital Skills.</h2><p>Your next learning opportunity starts here.</p></div><div className="price-box"><div><div className="eyebrow">SEFO Digital Skills Programme</div><h3>One programme. Four weeks. Practical skills.</h3><p>Google Classroom and live evening classes<br/>Certificate upon successful completion</p><div className="price-actions"><a className="button" href={SELAR} target="_blank" rel="noreferrer">Register &amp; Pay on Selar ↗</a><a className="button button-outline" href={GROUP} target="_blank" rel="noreferrer">Join WhatsApp Group</a></div></div><div className="price">₦10,000</div></div><p className="pricing-note">Registration and payment are completed on Selar. There is no application form on this website.</p></div></section>
  <section className="section" id="faq"><div className="container"><div className="section-heading"><div className="eyebrow">FAQs</div><h2>Frequently Asked Questions.</h2></div><div className="faq-list"><details><summary>How long is the programme?</summary><p>The programme runs for four weeks.</p></details><details><summary>Where will classes take place?</summary><p>Classes use Google Classroom, with live evening sessions three times per week.</p></details><details><summary>How much does it cost?</summary><p>The training fee is ₦10,000.</p></details><details><summary>Will I receive a certificate?</summary><p>A certificate is provided upon successful completion of the programme requirements.</p></details><details><summary>How do I register?</summary><p>Use the Register &amp; Pay on Selar button, or contact SEFO through WhatsApp or email.</p></details></div></div></section>
