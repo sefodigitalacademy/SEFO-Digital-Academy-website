@@ -358,8 +358,10 @@ export default function Home(){
   </div>
 </section>
 
+
 <section className="section section-cream tools-section" id="tools">
   <div className="container">
+
     <div className="section-heading">
       <div className="eyebrow">Tools You Will Learn</div>
       <h2>Get familiar with the tools of the digital workplace.</h2>
@@ -370,7 +372,10 @@ export default function Home(){
     </div>
 
     <div className="tools-showcase">
+
+      {/* LEFT: TOOL SELECTION */}
       <div className="tools-sidebar">
+
         <div className="tools-sidebar-heading">
           <span>EXPLORE THE TOOLS</span>
           <span>{toolList.length} TOOLS</span>
@@ -387,45 +392,60 @@ export default function Home(){
               <span className="tool-chip-number">
                 {String(i + 1).padStart(2, "0")}
               </span>
+
               <span>{name}</span>
+
               <span className="tool-chip-arrow">→</span>
             </button>
           ))}
         </div>
+
       </div>
 
+      {/* RIGHT: SELECTED TOOL DETAILS */}
       <div className="tool-panel" aria-live="polite">
+
         <div className="tool-panel-top">
           <span className="tool-panel-label">FEATURED TOOL</span>
+
           <span className="tool-panel-count">
             {String(tool + 1).padStart(2, "0")} / {String(toolList.length).padStart(2, "0")}
           </span>
         </div>
-<div className="tool-panel-image">
-  <img
-    src={toolList[tool][2]}
-    alt={`${toolList[tool][0]} logo`}
-  />
-</div>
+
         <div className="tool-panel-content" key={tool}>
-         
+
+          <div className="tool-logo-container">
+            <img
+              src={toolList[tool][2]}
+              alt={`${toolList[tool][0]} logo`}
+              className="tool-logo"
+            />
+          </div>
+
           <h3>{toolList[tool][0]}</h3>
+
           <p>{toolList[tool][1]}</p>
+
         </div>
 
         <div className="tool-panel-footer">
           <span>Practical digital skills</span>
           <span>SEFO DIGITAL ACADEMY</span>
         </div>
+
       </div>
+
     </div>
 
     <div className="tools-bottom-note">
-    
+     
       Learn how to use these tools through guided lessons and practical activities.
     </div>
+
   </div>
 </section>
+
 
 <section className="section careers-section" id="careers">
   <div className="container">
