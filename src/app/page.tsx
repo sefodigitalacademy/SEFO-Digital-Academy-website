@@ -23,7 +23,7 @@ const toolList: [string, string, string][] = [
   [
     "Google Workspace",
     "Gmail, Google Docs, Sheets, Drive and Calendar. Used for email, documents, spreadsheets, file storage and scheduling.",
-    "/images/google-workspace.png"
+    "/images/google.png"
     
   ],
   [
@@ -55,12 +55,12 @@ const toolList: [string, string, string][] = [
   [
     "LinkedIn",
     "Professional branding and networking. Present your skills to employers and clients.",
-   "https://www.flaticon.com/free-icons/linkedin"
+   "/images/linkedin.png"
   ],
   [
     "Canva",
     "Basic business documents and visual content. Create simple designs, documents and graphics.",
-    "https://cdn.simpleicons.org/canva/00C4CC"
+    "/images/canva.png"
   ],
   [
     "CRM tools",
