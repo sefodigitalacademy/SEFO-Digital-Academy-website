@@ -36,11 +36,7 @@ const toolList: [string, string, string][] = [
     "Task and project management. Plan projects, assign tasks and follow deadlines.",
     "https://cdn.simpleicons.org/asana/F06A6A"
   ],
-  [
-    "Slack",
-    "Team communication and collaboration. Message teammates and keep conversations organised.",
-    "https://cdn.simpleicons.org/slack/4A154B"
-  ],
+ ["Slack", "Team communication and collaboration. Message teammates and keep conversations organised.", "/images/slack.png"],
   [
     "Zoom",
     "Virtual meetings. Join, host and coordinate online meetings.",
