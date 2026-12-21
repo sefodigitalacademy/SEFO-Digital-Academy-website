@@ -95,8 +95,78 @@ const skillQs:SkillQ[]=[
 export default function Home(){
  const [tool,setTool]=useState<number>(0),[mode,setMode]=useState<"fit"|"skills">("fit"),[fitAt,setFitAt]=useState<number>(0),[fitScores,setFitScores]=useState<[number,number,number]>([0,0,0]),[skillAt,setSkillAt]=useState<number>(0),[score,setScore]=useState<number>(0),[answer,setAnswer]=useState<number|null>(null),[menu,setMenu]=useState<boolean>(false),[copied,setCopied]=useState<boolean>(false),[testimonialPhotos,setTestimonialPhotos]=useState<string[]>([]),[testimonialIndex,setTestimonialIndex]=useState(0);
  const testimonialTrack=useRef<HTMLDivElement>(null);
- const goToTestimonial=(i:number)=>{const el=testimonialTrack.current;if(!el||!testimonialPhotos.length)return;const n=(i+testimonialPhotos.length)%testimonialPhotos.length;el.scrollTo({left:n*el.clientWidth,behavior:"smooth"});setTestimonialIndex(n);};
- const onTestimonialScroll=()=>{const el=testimonialTrack.current;if(!el||!el.clientWidth)return;const n=Math.round(el.scrollLeft/el.clientWidth);if(n!==testimonialIndex)setTestimonialIndex(n);};
+  const testimonialScrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+const getTestimonialSlideLeft = (el: HTMLDivElement, index: number) => {
+  const slide = el.children[index] as HTMLElement;
+  return slide.getBoundingClientRect().left -
+    el.getBoundingClientRect().left + el.scrollLeft;
+};
+
+
+const getTestimonialSlideLeft = (el: HTMLDivElement, index: number) => {
+  const slide = el.children[index] as HTMLElement;
+  return slide.getBoundingClientRect().left -
+    el.getBoundingClientRect().left + el.scrollLeft;
+};
+
+const goToTestimonial = (i: number) => {
+  const el = testimonialTrack.current;
+  if (!el || !testimonialPhotos.length) return;
+
+  const n = (i + testimonialPhotos.length) % testimonialPhotos.length;
+  const slideIndex = testimonialPhotos.length > 1 ? n + 1 : n;
+
+  el.scrollTo({
+    left: getTestimonialSlideLeft(el, slideIndex),
+    behavior: "smooth"
+  });
+
+  setTestimonialIndex(n);
+};
+
+const onTestimonialScroll = () => {
+  const el = testimonialTrack.current;
+  if (!el || !testimonialPhotos.length) return;
+
+  if (testimonialScrollTimer.current) {
+    clearTimeout(testimonialScrollTimer.current);
+  }
+
+  testimonialScrollTimer.current = setTimeout(() => {
+    const total = testimonialPhotos.length;
+    const slideCount = el.children.length;
+
+    let nearestIndex = 0;
+    let nearestDistance = Infinity;
+
+    for (let i = 0; i < slideCount; i++) {
+      const distance = Math.abs(
+        getTestimonialSlideLeft(el, i) - el.scrollLeft
+      );
+
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestIndex = i;
+      }
+    }
+
+    if (total > 1 && nearestIndex === 0) {
+      el.style.scrollBehavior = "auto";
+      el.scrollLeft = getTestimonialSlideLeft(el, total);
+      el.style.scrollBehavior = "";
+      setTestimonialIndex(total - 1);
+    } else if (total > 1 && nearestIndex === total + 1) {
+      el.style.scrollBehavior = "auto";
+      el.scrollLeft = getTestimonialSlideLeft(el, 1);
+      el.style.scrollBehavior = "";
+      setTestimonialIndex(0);
+    } else {
+      setTestimonialIndex(total > 1 ? nearestIndex - 1 : nearestIndex);
+    }
+  }, 120);
+};
+
  useEffect(()=>{let active=true;supabase.from("testimonials").select("photo_url").eq("is_published",true).not("photo_url","is",null).order("created_at",{ascending:false}).then(({data})=>{if(active)setTestimonialPhotos((data||[]).map((x:any)=>x.photo_url).filter(Boolean));});return()=>{active=false;};},[]);
  const fitDone=fitAt>=fitQs.length,skillDone=skillAt>=skillQs.length,best=fitScores.indexOf(Math.max(...fitScores));
  const resetFit=()=>{setFitAt(0);setFitScores([0,0,0]);},resetSkill=()=>{setSkillAt(0);setScore(0);setAnswer(null);};
@@ -105,7 +175,32 @@ export default function Home(){
  const nextSkill=()=>{setSkillAt(a=>a+1);setAnswer(null);};
  const copy=async()=>{try{await navigator.clipboard.writeText(EMAIL);setCopied(true);window.setTimeout(()=>setCopied(false),1600);}catch{}};
  const nav=[["About","#about"],["Programmes","#programmes"],["Tools","#tools"],["Careers","#careers"],["Quiz","#quiz"],["Testimonials","#testimonials"],["Contact","#contact"],["Admin Login","/admin"]];
- return <>
+const testimonialSlides = testimonialPhotos.length > 1
+  ? [
+      testimonialPhotos[testimonialPhotos.length - 1],
+      ...testimonialPhotos,
+      testimonialPhotos[0]
+    ]
+  : testimonialPhotos;
+  
+useEffect(() => {
+  const el = testimonialTrack.current;
+  if (!el || !testimonialPhotos.length) return;
+
+  requestAnimationFrame(() => {
+    if (testimonialPhotos.length > 1) {
+      el.scrollLeft = getTestimonialSlideLeft(el, 1);
+    }
+  });
+
+  return () => {
+    if (testimonialScrollTimer.current) {
+      clearTimeout(testimonialScrollTimer.current);
+    }
+  };
+}, [testimonialPhotos.length]);
+
+  return <>
  <header className="site-header"><div className="container nav-wrap"><a href="#home" className="brand"><img src="/sefo-logo.jpg" alt="SEFO Digital Academy logo"/><span>SEFO<small>DIGITAL ACADEMY</small></span></a><nav className={menu?"nav-links open":"nav-links"} aria-label="Main navigation">{nav.map(([t,h])=><a key={h} href={h} className={h==="/admin"?"nav-admin":""} onClick={()=>setMenu(false)}>{t}</a>)}</nav><a className="button nav-cta" href={SELAR} target="_blank" rel="noreferrer">Register Now</a><button className="menu-btn" onClick={()=>setMenu(v=>!v)} aria-label={menu?"Close menu":"Open menu"} aria-expanded={menu}><span/><span/><span/></button></div></header>
  <main><ScrollReveal/>
 
@@ -745,21 +840,29 @@ export default function Home(){
           role="region"
           aria-label="Learner testimonial photos, scroll horizontally"
         >
-          {testimonialPhotos.map((src, i) => (
-            <div className="testimonial-photo-card" key={src + i}>
-              <img
-                className="testimonial-photo"
-                src={src}
-                alt={"SEFO Digital Academy learner testimonial " + (i + 1) + " of " + testimonialPhotos.length}
-                loading={i === 0 ? "eager" : "lazy"}
-                draggable={false}
-              />
-              <span className="testimonial-photo-number">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-            </div>
-          ))}
-        </div>
+        
+{testimonialSlides.map((src, i) => {
+  const total = testimonialPhotos.length;
+  const photoNumber = total > 1
+    ? (i - 1 + total) % total
+    : i;
+
+  return (
+    <div className="testimonial-photo-card" key={src + "-slide-" + i}>
+      <img
+        className="testimonial-photo"
+        src={src}
+        alt={"SEFO Digital Academy learner testimonial " + (photoNumber + 1) + " of " + total}
+        loading="eager"
+        draggable={false}
+      />
+      <span className="testimonial-photo-number">
+        {String(photoNumber + 1).padStart(2, "0")}
+      </span>
+    </div>
+  );
+})}
+
 
         <button
           className="testimonial-arrow"
@@ -792,7 +895,7 @@ export default function Home(){
     )}
 
     <div className="testimonials-footer">
-      <span>✦</span>
+      
       <p>Building skills. Growing confidence. Creating possibilities.</p>
     </div>
   </div>
