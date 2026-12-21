@@ -97,11 +97,6 @@ export default function Home(){
  const testimonialTrack=useRef<HTMLDivElement>(null);
   const testimonialScrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-const getTestimonialSlideLeft = (el: HTMLDivElement, index: number) => {
-  const slide = el.children[index] as HTMLElement;
-  return slide.getBoundingClientRect().left -
-    el.getBoundingClientRect().left + el.scrollLeft;
-};
 
 
 const getTestimonialSlideLeft = (el: HTMLDivElement, index: number) => {
