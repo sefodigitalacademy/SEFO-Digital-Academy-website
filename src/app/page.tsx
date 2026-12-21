@@ -905,8 +905,61 @@ useEffect(() => {
     </div>
   </div>
 </section>
-<section className="section pricing-section" id="pricing"><div className="container"><div className="section-heading"><div className="eyebrow">Programme Fee</div><h2>Invest in Your Digital Skills.</h2><p>Your next learning opportunity starts here.</p></div><div className="price-box"><div><div className="eyebrow">SEFO Digital Skills Programme</div><h3>One programme. Four weeks. Practical skills.</h3><p>Google Classroom and live evening classes<br/>Certificate upon successful completion</p><div className="price-actions"><a className="button" href={SELAR} target="_blank" rel="noreferrer">Register &amp; Pay on Selar ↗</a><a className="button button-outline" href={GROUP} target="_blank" rel="noreferrer">Join WhatsApp Group</a></div></div><div className="price">₦10,000</div></div><p className="pricing-note">Registration and payment are completed on Selar. There is no application form on this website.</p></div></section>
- <section className="section" id="faq"><div className="container"><div className="section-heading"><div className="eyebrow">FAQs</div><h2>Frequently Asked Questions.</h2></div><div className="faq-list"><details><summary>How long is the programme?</summary><p>The programme runs for four weeks.</p></details><details><summary>Where will classes take place?</summary><p>Classes use Google Classroom, with live evening sessions three times per week.</p></details><details><summary>How much does it cost?</summary><p>The training fee is ₦10,000.</p></details><details><summary>Will I receive a certificate?</summary><p>A certificate is provided upon successful completion of the programme requirements.</p></details><details><summary>How do I register?</summary><p>Use the Register &amp; Pay on Selar button, or contact SEFO through WhatsApp or email.</p></details></div></div></section>
+
+<section className="section pricing-section" id="pricing">
+  <div className="container">
+    <div className="section-heading">
+      <div className="eyebrow">Your Next Step Starts Here</div>
+      <h2>Invest in Skills That Move You Forward.</h2>
+      <p>
+        Get practical digital skills, guided learning and the confidence
+        to pursue new opportunities.
+      </p>
+    </div>
+
+    <div className="price-box">
+      <div className="price-content">
+        <div className="eyebrow">SEFO Digital Academy</div>
+        <h3>Your Digital Career Starts with One Decision.</h3>
+        <p>
+          A four-week practical training experience designed to prepare
+          you for today's digital workplace.
+        </p>
+
+        <div className="price-features">
+          <div><span>✓</span> Four weeks of practical training</div>
+          <div><span>✓</span> Live evening classes</div>
+          <div><span>✓</span> Google Classroom learning support</div>
+          <div><span>✓</span> Virtual assistance and customer support skills</div>
+          <div><span>✓</span> Certificate upon successful completion</div>
+        </div>
+
+        <div className="price-actions">
+          <a className="button" href={SELAR} target="_blank" rel="noreferrer">
+            Secure Your Place ↗
+          </a>
+          <a className="button button-outline" href={GROUP} target="_blank" rel="noreferrer">
+            Join WhatsApp Group
+          </a>
+        </div>
+      </div>
+
+      <div className="price-display">
+        <span className="price-label">Programme Fee</span>
+        <div className="price">₦10,000</div>
+        <span className="price-duration">Complete four-week programme</span>
+        <div className="price-divider"></div>
+        <p>One investment in skills you can use beyond the classroom.</p>
+      </div>
+    </div>
+
+    <p className="pricing-note">
+      Registration and payment are completed securely on Selar.
+      There is no application form on this website.
+    </p>
+  </div>
+</section>
+<section className="section" id="faq"><div className="container"><div className="section-heading"><div className="eyebrow">FAQs</div><h2>Frequently Asked Questions.</h2></div><div className="faq-list"><details><summary>How long is the programme?</summary><p>The programme runs for four weeks.</p></details><details><summary>Where will classes take place?</summary><p>Classes use Google Classroom, with live evening sessions three times per week.</p></details><details><summary>How much does it cost?</summary><p>The training fee is ₦10,000.</p></details><details><summary>Will I receive a certificate?</summary><p>A certificate is provided upon successful completion of the programme requirements.</p></details><details><summary>How do I register?</summary><p>Use the Register &amp; Pay on Selar button, or contact SEFO through WhatsApp or email.</p></details></div></div></section>
  <section className="section section-cream" id="contact"><div className="container"><div className="section-heading"><div className="eyebrow">Contact Us</div><h2>Let&apos;s Connect.</h2><p>We would love to hear from you.</p></div><div className="contact-grid"><div className="contact-card"><h3>SEFO Digital Academy</h3><p><strong>Email:</strong><br/><a href={"mailto:"+EMAIL}>{EMAIL}</a></p><p><strong>WhatsApp:</strong><br/><a href={WA} target="_blank" rel="noreferrer">0903 283 9866</a></p><p><strong>Instagram:</strong><br/><a href={IG} target="_blank" rel="noreferrer">@sefo_digitalacademy</a></p><p><strong>Facebook:</strong><br/><a href={FB} target="_blank" rel="noreferrer">Sefo Digital Academy</a></p></div><div className="contact-card contact-cta"><div className="eyebrow">Your next step</div><h3>Your Digital Journey Starts Here.</h3><p>Develop practical skills and take your next step with SEFO Digital Academy.</p><a className="button" href={SELAR} target="_blank" rel="noreferrer">Enrol Now — ₦10,000 ↗</a></div></div><div className="follow"><h3>Follow us on social media</h3><p>Get updates, tips and news from SEFO Digital Academy.</p><div className="follow-links"><a href={IG} target="_blank" rel="noreferrer">Instagram · @sefo_digitalacademy ↗</a><a href={FB} target="_blank" rel="noreferrer">Facebook · Sefo Digital Academy ↗</a></div></div></div></section>
  </main>
  <footer><div className="container"><div className="footer-content"><a href="#home" className="footer-brand"><img src="/sefo-logo.jpg" alt="SEFO logo"/><span><strong>SEFO DIGITAL ACADEMY</strong><small>LEARN • GROW • SUCCEED</small></span></a><div className="footer-links">{nav.map(([t,h])=><a href={h} key={h}>{t}</a>)}<a href={IG} target="_blank" rel="noreferrer">Instagram</a><a href={FB} target="_blank" rel="noreferrer">Facebook</a></div></div><div className="copyright">© {new Date().getFullYear()} SEFO Digital Academy. All rights reserved.</div></div></footer>
