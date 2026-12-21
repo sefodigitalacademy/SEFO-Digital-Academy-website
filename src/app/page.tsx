@@ -936,7 +936,7 @@ useEffect(() => {
 
         <div className="price-actions">
           <a className="button" href={SELAR} target="_blank" rel="noreferrer">
-            Secure Your Place ↗
+            Secure Your Place
           </a>
           <a className="button button-outline" href={GROUP} target="_blank" rel="noreferrer">
             Join WhatsApp Group
