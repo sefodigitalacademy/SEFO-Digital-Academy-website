@@ -2582,122 +2582,76 @@ footer {
   background: #F8F5EF;
 }
 
+
 .price-box {
   display: grid;
   grid-template-columns: 1.5fr .8fr;
-  gap: 35px;
-  padding: 45px;
+  gap: 20px;
+  padding: 28px 32px;
   background: #101D36;
   color: #fff;
-  border-radius: 24px;
-  box-shadow: 0 20px 50px rgba(16,29,54,.14);
-  overflow: hidden;
-}
-
-.price-content .eyebrow {
-  color: #D7B66D;
-  letter-spacing: 2px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(16,29,54,.10);
 }
 
 .price-content h3 {
   color: #fff;
-  font-size: clamp(25px, 3vw, 36px);
-  line-height: 1.25;
-  margin: 15px 0;
+  font-size: 25px;
+  margin: 10px 0;
 }
 
 .price-content > p {
-  color: rgba(255,255,255,.78);
-  line-height: 1.8;
-  max-width: 550px;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .price-features {
   display: grid;
-  gap: 15px;
-  margin: 28px 0;
-}
-
-.price-features div {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  color: rgba(255,255,255,.92);
-}
-
-.price-features span {
-  color: #D7B66D;
-  font-weight: 800;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  margin: 18px 0;
+  font-size: 13px;
 }
 
 .price-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 13px;
-  margin-top: 30px;
+  gap: 10px;
+  margin-top: 18px;
 }
 
 .price-display {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 35px 20px;
-  background: rgba(255,255,255,.07);
-  border: 1px solid rgba(215,182,109,.35);
-  border-radius: 20px;
-}
-
-.price-label {
-  color: #D7B66D;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 12px;
-  font-weight: 700;
+  padding: 22px 15px;
+  border-radius: 14px;
 }
 
 .price-display .price {
-  color: #D7B66D;
-  font-size: clamp(38px, 5vw, 55px);
-  font-weight: 800;
-  margin: 15px 0;
-}
-
-.price-duration {
-  color: rgba(255,255,255,.8);
-  font-size: 13px;
+  font-size: 42px;
+  margin: 10px 0;
 }
 
 .price-divider {
-  width: 55px;
-  height: 2px;
-  background: #D7B66D;
-  margin: 25px 0;
+  margin: 15px 0;
 }
 
 .price-display p {
-  color: rgba(255,255,255,.75);
-  line-height: 1.7;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .pricing-note {
-  text-align: center;
-  color: #647084;
-  font-size: 13px;
-  margin-top: 22px;
+  margin-top: 14px;
+  font-size: 12px;
 }
 
 @media (max-width: 750px) {
   .price-box {
     grid-template-columns: 1fr;
-    padding: 25px 20px;
-    gap: 25px;
+    padding: 22px 18px;
   }
 
-  .price-display {
-    padding: 30px 15px;
+  .price-features {
+    grid-template-columns: 1fr;
   }
 
   .price-actions {
