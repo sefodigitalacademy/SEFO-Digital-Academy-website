@@ -662,13 +662,50 @@ export default function Home(){
     </div>
 
     <div className="quiz-bottom-note">
-      <span>✦</span>
+   
       <p>Every question is an opportunity to learn. Keep exploring and building your confidence.</p>
     </div>
   </div>
 </section>
-<section className="section section-cream" id="outcomes"><div className="container"><div className="section-heading"><div className="eyebrow">Programme Outcomes</div><h2>What you will be able to do.</h2><p>By the end of SEFO&apos;s four-week programme, students should be able to:</p></div><ul className="outcome-list">{outcomes.map(x=><li key={x}>{x}</li>)}</ul></div></section>
- <section className="section" id="testimonials"><div className="container"><div className="section-heading"><div className="eyebrow">Student Testimonials</div><h2>Experiences Worth Sharing.</h2></div>{testimonialPhotos.length?<div className="testimonial-carousel"><button className="testimonial-arrow" aria-label="Previous photo" onClick={()=>goToTestimonial(testimonialIndex-1)}>‹</button><div className="testimonial-track" ref={testimonialTrack} onScroll={onTestimonialScroll} tabIndex={0} role="region" aria-label="Learner testimonial photos, scroll horizontally">{testimonialPhotos.map((src,i)=><img key={src+i} className="testimonial-photo" src={src} alt={"SEFO Digital Academy learner testimonial "+(i+1)+" of "+testimonialPhotos.length} loading={i===0?"eager":"lazy"} draggable={false}/>)}</div><button className="testimonial-arrow" aria-label="Next photo" onClick={()=>goToTestimonial(testimonialIndex+1)}>›</button>{testimonialPhotos.length>1&&<div className="testimonial-dots">{testimonialPhotos.map((_,i)=><button key={i} aria-label={"Show photo "+(i+1)} aria-current={i===testimonialIndex} className={i===testimonialIndex?"active":""} onClick={()=>goToTestimonial(i)}/>)}</div>}</div>:<p className="testimonial-empty">Learner photos will appear here when published.</p>}</div></section>
+
+<section className="section section-cream outcomes-section" id="outcomes">
+  <div className="container">
+    <div className="section-heading">
+      <div className="eyebrow">Your Transformation</div>
+      <h2>Turn what you learn into what you can do.</h2>
+      <p>
+        By the end of SEFO's four-week programme, you will have practical
+        skills and the confidence to apply them in a digital workplace.
+      </p>
+    </div>
+
+    <div className="outcomes-intro">
+      <span className="outcomes-star">✦</span>
+      <div>
+        <strong>YOUR SKILLS. YOUR NEXT OPPORTUNITY.</strong>
+        <p>Here's what you'll be equipped to do after your training.</p>
+      </div>
+    </div>
+
+    <div className="outcome-list">
+      {outcomes.map((x, i) => (
+        <div className="outcome-card" key={x}>
+          <span className="outcome-number">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <span className="outcome-check">✓</span>
+          <p>{x}</p>
+        </div>
+      ))}
+    </div>
+
+    <div className="outcomes-footer">
+     
+      <p>Practical knowledge. Workplace confidence. Skills for the future.</p>
+    </div>
+  </div>
+</section>
+<section className="section" id="testimonials"><div className="container"><div className="section-heading"><div className="eyebrow">Student Testimonials</div><h2>Experiences Worth Sharing.</h2></div>{testimonialPhotos.length?<div className="testimonial-carousel"><button className="testimonial-arrow" aria-label="Previous photo" onClick={()=>goToTestimonial(testimonialIndex-1)}>‹</button><div className="testimonial-track" ref={testimonialTrack} onScroll={onTestimonialScroll} tabIndex={0} role="region" aria-label="Learner testimonial photos, scroll horizontally">{testimonialPhotos.map((src,i)=><img key={src+i} className="testimonial-photo" src={src} alt={"SEFO Digital Academy learner testimonial "+(i+1)+" of "+testimonialPhotos.length} loading={i===0?"eager":"lazy"} draggable={false}/>)}</div><button className="testimonial-arrow" aria-label="Next photo" onClick={()=>goToTestimonial(testimonialIndex+1)}>›</button>{testimonialPhotos.length>1&&<div className="testimonial-dots">{testimonialPhotos.map((_,i)=><button key={i} aria-label={"Show photo "+(i+1)} aria-current={i===testimonialIndex} className={i===testimonialIndex?"active":""} onClick={()=>goToTestimonial(i)}/>)}</div>}</div>:<p className="testimonial-empty">Learner photos will appear here when published.</p>}</div></section>
  <section className="section pricing-section" id="pricing"><div className="container"><div className="section-heading"><div className="eyebrow">Programme Fee</div><h2>Invest in Your Digital Skills.</h2><p>Your next learning opportunity starts here.</p></div><div className="price-box"><div><div className="eyebrow">SEFO Digital Skills Programme</div><h3>One programme. Four weeks. Practical skills.</h3><p>Google Classroom and live evening classes<br/>Certificate upon successful completion</p><div className="price-actions"><a className="button" href={SELAR} target="_blank" rel="noreferrer">Register &amp; Pay on Selar ↗</a><a className="button button-outline" href={GROUP} target="_blank" rel="noreferrer">Join WhatsApp Group</a></div></div><div className="price">₦10,000</div></div><p className="pricing-note">Registration and payment are completed on Selar. There is no application form on this website.</p></div></section>
  <section className="section" id="faq"><div className="container"><div className="section-heading"><div className="eyebrow">FAQs</div><h2>Frequently Asked Questions.</h2></div><div className="faq-list"><details><summary>How long is the programme?</summary><p>The programme runs for four weeks.</p></details><details><summary>Where will classes take place?</summary><p>Classes use Google Classroom, with live evening sessions three times per week.</p></details><details><summary>How much does it cost?</summary><p>The training fee is ₦10,000.</p></details><details><summary>Will I receive a certificate?</summary><p>A certificate is provided upon successful completion of the programme requirements.</p></details><details><summary>How do I register?</summary><p>Use the Register &amp; Pay on Selar button, or contact SEFO through WhatsApp or email.</p></details></div></div></section>
  <section className="section section-cream" id="contact"><div className="container"><div className="section-heading"><div className="eyebrow">Contact Us</div><h2>Let&apos;s Connect.</h2><p>We would love to hear from you.</p></div><div className="contact-grid"><div className="contact-card"><h3>SEFO Digital Academy</h3><p><strong>Email:</strong><br/><a href={"mailto:"+EMAIL}>{EMAIL}</a></p><p><strong>WhatsApp:</strong><br/><a href={WA} target="_blank" rel="noreferrer">0903 283 9866</a></p><p><strong>Instagram:</strong><br/><a href={IG} target="_blank" rel="noreferrer">@sefo_digitalacademy</a></p><p><strong>Facebook:</strong><br/><a href={FB} target="_blank" rel="noreferrer">Sefo Digital Academy</a></p></div><div className="contact-card contact-cta"><div className="eyebrow">Your next step</div><h3>Your Digital Journey Starts Here.</h3><p>Develop practical skills and take your next step with SEFO Digital Academy.</p><a className="button" href={SELAR} target="_blank" rel="noreferrer">Enrol Now — ₦10,000 ↗</a></div></div><div className="follow"><h3>Follow us on social media</h3><p>Get updates, tips and news from SEFO Digital Academy.</p><div className="follow-links"><a href={IG} target="_blank" rel="noreferrer">Instagram · @sefo_digitalacademy ↗</a><a href={FB} target="_blank" rel="noreferrer">Facebook · Sefo Digital Academy ↗</a></div></div></div></section>
