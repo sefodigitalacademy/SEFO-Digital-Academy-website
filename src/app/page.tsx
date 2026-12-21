@@ -822,77 +822,77 @@ useEffect(() => {
       <div className="testimonials-decoration">“</div>
     </div>
 
-    {testimonialPhotos.length ? (
-      <div className="testimonial-carousel">
-        <button
-          className="testimonial-arrow"
-          aria-label="Previous photo"
-          onClick={() => goToTestimonial(testimonialIndex - 1)}
-        >
-          ‹
-        </button>
+   
+{testimonialPhotos.length ? (
+  <div className="testimonial-carousel">
+    <button
+      className="testimonial-arrow"
+      aria-label="Previous photo"
+      onClick={() => goToTestimonial(testimonialIndex - 1)}
+    >
+      ‹
+    </button>
 
-        <div
-          className="testimonial-track"
-          ref={testimonialTrack}
-          onScroll={onTestimonialScroll}
-          tabIndex={0}
-          role="region"
-          aria-label="Learner testimonial photos, scroll horizontally"
-        >
-        
-{testimonialSlides.map((src, i) => {
-  const total = testimonialPhotos.length;
-  const photoNumber = total > 1
-    ? (i - 1 + total) % total
-    : i;
+    <div
+      className="testimonial-track"
+      ref={testimonialTrack}
+      onScroll={onTestimonialScroll}
+      tabIndex={0}
+      role="region"
+      aria-label="Learner testimonial photos, scroll horizontally"
+    >
+      {testimonialSlides.map((src, i) => {
+        const total = testimonialPhotos.length;
+        const photoNumber = total > 1
+          ? (i - 1 + total) % total
+          : i;
 
-  return (
-    <div className="testimonial-photo-card" key={src + "-slide-" + i}>
-      <img
-        className="testimonial-photo"
-        src={src}
-        alt={"SEFO Digital Academy learner testimonial " + (photoNumber + 1) + " of " + total}
-        loading="eager"
-        draggable={false}
-      />
-      <span className="testimonial-photo-number">
-        {String(photoNumber + 1).padStart(2, "0")}
-      </span>
-    </div>
-  );
-})}
-
-
-        <button
-          className="testimonial-arrow"
-          aria-label="Next photo"
-          onClick={() => goToTestimonial(testimonialIndex + 1)}
-        >
-          ›
-        </button>
-
-        {testimonialPhotos.length > 1 && (
-          <div className="testimonial-dots">
-            {testimonialPhotos.map((_, i) => (
-              <button
-                key={i}
-                aria-label={"Show photo " + (i + 1)}
-                aria-current={i === testimonialIndex}
-                className={i === testimonialIndex ? "active" : ""}
-                onClick={() => goToTestimonial(i)}
-              />
-            ))}
+        return (
+          <div className="testimonial-photo-card" key={src + "-slide-" + i}>
+            <img
+              className="testimonial-photo"
+              src={src}
+              alt={"SEFO Digital Academy learner testimonial " + (photoNumber + 1) + " of " + total}
+              loading="eager"
+              draggable={false}
+            />
+            <span className="testimonial-photo-number">
+              {String(photoNumber + 1).padStart(2, "0")}
+            </span>
           </div>
-        )}
-      </div>
-    ) : (
-      <div className="testimonial-empty">
-        <span>✦</span>
-        <h3>Our learners' stories are coming soon.</h3>
-        <p>Learner photos will appear here when published.</p>
+        );
+      })}
+    </div>
+
+    <button
+      className="testimonial-arrow"
+      aria-label="Next photo"
+      onClick={() => goToTestimonial(testimonialIndex + 1)}
+    >
+      ›
+    </button>
+
+    {testimonialPhotos.length > 1 && (
+      <div className="testimonial-dots">
+        {testimonialPhotos.map((_, i) => (
+          <button
+            key={i}
+            aria-label={"Show photo " + (i + 1)}
+            aria-current={i === testimonialIndex}
+            className={i === testimonialIndex ? "active" : ""}
+            onClick={() => goToTestimonial(i)}
+          />
+        ))}
       </div>
     )}
+  </div>
+) : (
+  <div className="testimonial-empty">
+  
+    <h3>Our learners' stories are coming soon.</h3>
+    <p>Learner photos will appear here when published.</p>
+  </div>
+)}
 
     <div className="testimonials-footer">
       
