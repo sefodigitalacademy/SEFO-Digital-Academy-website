@@ -2137,3 +2137,19 @@ footer {
     transition: none;
   }
 }
+
+/* Improve Quiz Corner heading contrast */
+.quiz-section .section-heading h2 {
+  color: #101D36 !important;
+  opacity: 1;
+}
+
+.quiz-section .section-heading p {
+  color: #344054 !important;
+  opacity: 1;
+}
+
+.quiz-section .section-heading .eyebrow {
+  color: #A78032 !important;
+  opacity: 1;
+}
