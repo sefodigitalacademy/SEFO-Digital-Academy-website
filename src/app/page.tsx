@@ -823,6 +823,7 @@ useEffect(() => {
     </div>
 
    
+
 {testimonialPhotos.length ? (
   <div className="testimonial-carousel">
     <button
@@ -848,14 +849,21 @@ useEffect(() => {
           : i;
 
         return (
-          <div className="testimonial-photo-card" key={src + "-slide-" + i}>
+          <div
+            className="testimonial-photo-card"
+            key={src + "-slide-" + i}
+          >
             <img
               className="testimonial-photo"
               src={src}
-              alt={"SEFO Digital Academy learner testimonial " + (photoNumber + 1) + " of " + total}
+              alt={
+                "SEFO Digital Academy learner testimonial " +
+                (photoNumber + 1) + " of " + total
+              }
               loading="eager"
               draggable={false}
             />
+
             <span className="testimonial-photo-number">
               {String(photoNumber + 1).padStart(2, "0")}
             </span>
@@ -888,11 +896,13 @@ useEffect(() => {
   </div>
 ) : (
   <div className="testimonial-empty">
-  
+   
     <h3>Our learners' stories are coming soon.</h3>
     <p>Learner photos will appear here when published.</p>
   </div>
 )}
+
+
 
     <div className="testimonials-footer">
       
