@@ -2369,14 +2369,16 @@ footer {
   margin: 0 auto;
 }
 
+
 .testimonial-track {
   display: flex;
   gap: 18px;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: x proximity;
   scroll-behavior: smooth;
   scrollbar-width: none;
   padding: 10px 3px 20px;
+  -webkit-overflow-scrolling: touch;
 }
 
 .testimonial-track::-webkit-scrollbar {
@@ -2385,13 +2387,16 @@ footer {
 
 .testimonial-photo-card {
   position: relative;
-  flex: 0 0 min(100%, 650px);
-  scroll-snap-align: center;
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
   overflow: hidden;
   border-radius: 17px;
   background: #F8F5EF;
   box-shadow: 0 12px 35px rgba(16,29,54,.10);
 }
+
 
 .testimonial-photo {
   display: block;
