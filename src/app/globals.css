@@ -2153,3 +2153,150 @@ footer {
   color: #A78032 !important;
   opacity: 1;
 }
+
+/* PROGRAMME OUTCOMES REDESIGN */
+
+.outcomes-section {
+  background: #F8F5EF;
+}
+
+.outcomes-section .section-heading h2 {
+  color: #101D36;
+}
+
+.outcomes-section .section-heading p {
+  color: #596477;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.outcomes-intro {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  max-width: 800px;
+  margin: 35px auto 25px;
+  padding: 22px 25px;
+  background: #101D36;
+  border-radius: 14px;
+  color: #fff;
+}
+
+.outcomes-star {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(215,182,109,.15);
+  color: #D7B66D;
+  font-size: 23px;
+}
+
+.outcomes-intro strong {
+  display: block;
+  color: #D7B66D;
+  font-size: 11px;
+  letter-spacing: 1.3px;
+}
+
+.outcomes-intro p {
+  margin: 6px 0 0;
+  color: #E2E6ED;
+  font-size: 13px;
+}
+
+.outcome-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.outcome-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  min-height: 115px;
+  padding: 22px;
+  border: 1px solid #E8E1D5;
+  border-radius: 14px;
+  background: #fff;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.outcome-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(16,29,54,.07);
+}
+
+.outcome-number {
+  color: #B18B45;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.outcome-check {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #F7F0DF;
+  color: #A78032;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.outcome-card p {
+  margin: 2px 0 0;
+  color: #344054;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.outcomes-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 30px auto 0;
+  text-align: center;
+}
+
+.outcomes-footer span {
+  color: #A78032;
+  font-size: 20px;
+}
+
+.outcomes-footer p {
+  color: #596477;
+  font-size: 13px;
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  .outcome-list {
+    grid-template-columns: 1fr;
+  }
+
+  .outcomes-intro {
+    padding: 18px;
+  }
+
+  .outcome-card {
+    min-height: auto;
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outcome-card {
+    transition: none;
+  }
+}
