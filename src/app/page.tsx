@@ -930,7 +930,6 @@ useEffect(() => {
           <div><span>✓</span> Four weeks of practical training</div>
           <div><span>✓</span> Live evening classes</div>
           <div><span>✓</span> Google Classroom learning support</div>
-          <div><span>✓</span> Virtual assistance and customer support skills</div>
           <div><span>✓</span> Certificate upon successful completion</div>
         </div>
 
@@ -946,7 +945,9 @@ useEffect(() => {
 
       <div className="price-display">
         <span className="price-label">Programme Fee</span>
-        <div className="price">₦10,000</div>
+       <div className="price-amount-box">
+  <div className="price">₦10,000</div>
+</div>
         <span className="price-duration">Complete four-week programme</span>
         <div className="price-divider"></div>
         <p>One investment in skills you can use beyond the classroom.</p>
